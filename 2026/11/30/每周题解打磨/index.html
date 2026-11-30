@@ -28,7 +28,7 @@
 <meta property="og:description" content="AT_abc424_g [ABC424G] Set list应该是比较简单的题目。但是没有想到。 考虑刻画过程，不妨假设一个一个选。先来选最大的，那么发现 \(\sum_{i&#x3D;1}^{n} [a_i\geq 1]\) 一定要大于等于当前的 \(b_1\)。然后是次大的，不难发现，\(\sum-{i&#x3D;1}^{n} \min(a_i,2)\) 一定要大于等于当前的 \(b_1+b_">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-30T09:52:23.000Z">
-<meta property="article:modified_time" content="2026-11-30T10:06:05.000Z">
+<meta property="article:modified_time" content="2026-11-30T10:10:30.000Z">
 <meta property="article:author" content="wdwsy">
 <meta property="article:tag" content="算法,OIC++,NOI,信息学竞赛">
 <meta name="twitter:card" content="summary">
@@ -253,7 +253,7 @@
       <span class="post-meta-item-text">Posted on</span>
       
 
-      <time title="Created: 2026-11-30 17:52:23 / Modified: 18:06:05" itemprop="dateCreated datePublished" datetime="2026-11-30T17:52:23+08:00">2026-11-30</time>
+      <time title="Created: 2026-11-30 17:52:23 / Modified: 18:10:30" itemprop="dateCreated datePublished" datetime="2026-11-30T17:52:23+08:00">2026-11-30</time>
     </span>
 
   
@@ -316,8 +316,8 @@
 <td>要拼的是<strong>截断后的左串</strong>。用 <code>t[u] - t[rs]</code> 去掉右侧后缀，模值是 <span class="math-inline">\((a_u-a_R)10^{-b_R}\)</span>，预处理逆幂后 <span class="math-inline">\(O(1)\)</span>。减法继承父节点的欠删，拼接继承左操作数的欠删。</td>
 </tr>
 <tr>
-<td>删光时返回 <code>{0, 0, d}</code></td>
-<td>原有欠删要保留，本次请求先用掉 <span class="math-inline">\(b_u\)</span> 次。返回 <code>{0, 0, x_u + d - b_u}</code>。</td>
+<td>删光时返回 <code>&#123;0, 0, d&#125;</code></td>
+<td>原有欠删要保留，本次请求先用掉 <span class="math-inline">\(b_u\)</span> 次。返回 <code>&#123;0, 0, x_u + d - b_u&#125;</code>。</td>
 </tr>
 </tbody></table>
 <p><strong>手算自检</strong>用 <code>123 | B45</code>。合并结果是 <code>1245</code>，再删一位得 <code>124</code>，再删两位得 <code>12</code>。这两个结果刚好检查 <code>calc</code> 的两个分支。</p>
@@ -329,8 +329,8 @@
 <p>然后考虑直接用 dp 解决问题。<br>设置 <span class="math-inline">\(f_{i,j}\)</span> 表示在节点 <span class="math-inline">\(i\)</span>，选择 <span class="math-inline">\(j\)</span> 个服务器的最小延迟和是多少。</p>
 <p>转移就是把左右子树闵可夫斯基和起来。</p>
 <p>但是注意,我们要在 <span class="math-inline">\(u\)</span> 回溯之前设置 <span class="math-inline">\(f_{u,0}&#x3D;w_{fa}\times sz_u\)</span>，因为对于 <span class="math-inline">\(fa\)</span> 来说，如果这个子树不选就对应了 <span class="math-inline">\(f_{u,0}\)</span>，而 <span class="math-inline">\(f_{u,0}\)</span> 原来等于 <span class="math-inline">\(w_u\times sz_u\)</span>，显然值不对。</p>
-<p>这样特殊设置之后就出现了一个新的问题，这样 <span class="math-inline">\(f_{u,*}\)</span> 还是凸的么。显然是满足的，因为我们根据 kruskal 重构树的性质，显然有 <span class="math-inline">\(w_{fa}\geq w_u\)</span>，也就是说，这个调整只是让 <span class="math-inline">\(f_{u,0}\)</span> 增加了，增加了 <span class="math-inline">\(f_{u,0}-f_{u,1}\)</span>，让第一段的差值更大，既然原来的 <span class="math-inline">\(f_{u,0}-f{u,1}&gt;f_{u,1}-f{u,2}\)</span> 都是满足的，现在增大了 <span class="math-inline">\(f_{u,0}\)</span> 肯定仍然满足<br>凸性。</p>
-<h2 id="按路径权值做长链剖分做法"><a href="#按路径权值做长链剖分做法" class="headerlink" title="按路径权值做长链剖分做法"></a>按路径权值做长链剖分做法</h2><h3 id="符号"><a href="#符号" class="headerlink" title="符号"></a>符号</h3><ul>
+<p>这样特殊设置之后就出现了一个新的问题，这样 <span class="math-inline">\(f_{u,*}\)</span> 还是凸的么。显然是满足的，因为我们根据 kruskal 重构树的性质，显然有 <span class="math-inline">\(w_{fa}\geq w_u\)</span>，也就是说，这个调整只是让 <span class="math-inline">\(f_{u,0}\)</span> 增加了，增加了 <span class="math-inline">\(f_{u,0}-f_{u,1}\)</span>，让第一段的差值更大，既然原来的 <span class="math-inline">\(f_{u,0}-f{u,1}&gt;f_{u,1}-f_{u,2}\)</span> 都是满足的，现在增大了 <span class="math-inline">\(f_{u,0}\)</span> 肯定仍然满足<br>凸性。</p>
+<h2 id="按路径权值做长链剖分做法"><a href="#按路径权值做长链剖分做法" class="headerlink" title="按路径权值做长链剖分做法"></a>按路径权值做长链剖分做法</h2><div class="note chatgpt"><h3 id="符号"><a href="#符号" class="headerlink" title="符号"></a>符号</h3><ul>
 <li><span class="math-inline">\(r\)</span> 是 Kruskal 重构树的根，<span class="math-inline">\(w_u\)</span> 是节点 <span class="math-inline">\(u\)</span> 的合并权值，叶子的权值为 <span class="math-inline">\(0\)</span>。记 <span class="math-inline">\(W&#x3D;w_r\)</span>。</li>
 <li><span class="math-inline">\(D\)</span> 是需求叶子的集合，<span class="math-inline">\(p&#x3D;|D|\)</span>。<span class="math-inline">\(T_u\)</span> 表示 <span class="math-inline">\(u\)</span> 的子树，<span class="math-inline">\(c_u&#x3D;|D\cap T_u|\)</span> 是其中的需求点数。</li>
 <li><span class="math-inline">\(S\)</span> 是选中的服务器叶子集合。对需求点 <span class="math-inline">\(x\)</span>，记 <span class="math-inline">\(y_x\)</span> 为它从自己往上走时遇到的第一个满足 <span class="math-inline">\(S\cap T_{y_x}\ne\varnothing\)</span> 的节点。<span class="math-inline">\(x\)</span> 的实际延迟就是 <span class="math-inline">\(w_{y_x}\)</span>。</li>
@@ -353,6 +353,8 @@
 <p>根和每个轻儿子都是链顶。从链顶 <span class="math-inline">\(u\)</span> 沿重儿子走到叶子，就得到一条收益为 <span class="math-inline">\(g_u\)</span> 的链。选中链尾叶子后，这条链被覆盖，从链上分出去的轻儿子子树形成新的未覆盖块。每个块里收益最大的路径，就是从块根出发的重链。</p>
 <p>一条轻儿子链的收益，至多等于分叉点沿重儿子继续走的收益，所以父链的收益至少和子链一样大。于是可以把所有链的收益直接降序排序，并列时按父链优先理解。轮到某条链时，它上方的路径已经覆盖，本次新增收益正好是整条链的权值和。</p>
 <p>从 <span class="math-inline">\(pW\)</span> 开始依次减去排序后的链收益，就得到每个 <span class="math-inline">\(k\)</span> 的答案。建好重构树后，剖分用时 <span class="math-inline">\(O(n)\)</span>，共有 <span class="math-inline">\(p\)</span> 条链，排序用时 <span class="math-inline">\(O(p\log p)\)</span>。</p>
+</div>
+
 <h2 id="kruskal-重构树写法技巧"><a href="#kruskal-重构树写法技巧" class="headerlink" title="kruskal 重构树写法技巧"></a>kruskal 重构树写法技巧</h2><p>kruskal 重构树满足叶子都在 <span class="math-inline">\(1\sim n\)</span>，而且所有点都满足 <span class="math-inline">\(fa_{u}&gt;u\)</span> 所以可以不写 dfs，直接从 <span class="math-inline">\(1\rightarrow n\)</span> 遍历。</p>
 <h1 id="CF2025F-Choose-Your-Queries"><a href="#CF2025F-Choose-Your-Queries" class="headerlink" title="CF2025F Choose Your Queries"></a><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/CF2025F">CF2025F Choose Your Queries</a></h1><h2 id="图论建模"><a href="#图论建模" class="headerlink" title="图论建模"></a>图论建模</h2><p>把 <span class="math-inline">\((x_i,y_i)\)</span> 之间连接无向边。<br>那么两条有公共顶点的边就可以配对，然后都选择这个公共顶点操作，一个 <span class="math-inline">\(+1\)</span> 一个 <span class="math-inline">\(-1\)</span> 即可。</p>
 <h2 id="答案下界"><a href="#答案下界" class="headerlink" title="答案下界"></a>答案下界</h2><p>每一个连通块分别考虑，如果一个连通块中有奇数条边，就对答案贡献 <span class="math-inline">\(1\)</span>，否则贡献 <span class="math-inline">\(0\)</span>。</p>
