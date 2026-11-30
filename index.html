@@ -249,7 +249,7 @@
       <span class="post-meta-item-text">Posted on</span>
       
 
-      <time title="Created: 2026-11-30 17:52:23 / Modified: 18:11:21" itemprop="dateCreated datePublished" datetime="2026-11-30T17:52:23+08:00">2026-11-30</time>
+      <time title="Created: 2026-11-30 17:52:23 / Modified: 21:40:15" itemprop="dateCreated datePublished" datetime="2026-11-30T17:52:23+08:00">2026-11-30</time>
     </span>
 
   
@@ -367,6 +367,21 @@
 <p>那么对于 <span class="math-inline">\(\leq mid\)</span> 的询问，当前把 <span class="math-inline">\(\leq mid\)</span> 的边都加入，还是不在一个强连通分量的点，再也不可能在一个强连通分量里面了。<br>所以这个部分只需要保留 <span class="math-inline">\(\leq mid\)</span> 并且两段都在同一个强连通分量的边。</p>
 <p>对于 <span class="math-inline">\(&gt; mid\)</span> 的询问，两端已经在同一个强连通分量的已经没用了，因为他们现在已经是一个点了，没有必要加入自环。<br>那么就把所有两端不在同一个强连通分量的边加入就好了。</p>
 <p>那么分析一下复杂度，每一层一定不超过 <span class="math-inline">\(q\)</span> 条边，所以最后复杂度只有 <span class="math-inline">\(O(q\log q)\)</span>。</p>
+<h1 id="AT-arc177-d-ARC177D-Earthquakes"><a href="#AT-arc177-d-ARC177D-Earthquakes" class="headerlink" title="AT_arc177_d [ARC177D] Earthquakes"></a><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/AT_arc177_d">AT_arc177_d [ARC177D] Earthquakes</a></h1><h2 id="做法"><a href="#做法" class="headerlink" title="做法"></a>做法</h2><p>首先考虑给所有电线杆分块。</p>
+<p>如果相邻的两个电线杆之间距离差距超过 <span class="math-inline">\(H\)</span>，那么这两块之间相互不影响。我们分别计算。</p>
+<p>对于一个块，如果一个电线杆选择向左边倒，那么这个前缀的电线杆都会倒，向右也是一样。</p>
+<p>所以我们就是按顺序选择删除当前块的一个前缀或者后缀，然后问你什么时候能够完全删除。</p>
+<p>这个问题，我们可以考虑一个块内部相邻的两个电线杆，他们被操作的时间分别是 <span class="math-inline">\(t_1,t_2\)</span>，那么能够在 <span class="math-inline">\(\max(t_1,t_2)\)</span> 时间让所有电线杆倒下，一定是左边的往左倒，右边的往右倒，刚好全部覆盖。</p>
+<p>那么考虑这样的方案数，一定不能让其他的电线杆影响到我们 <span class="math-inline">\(\max(t_1,t_2)\)</span> 的电线杆，不然的话这个电线杆在操作之前就已经倒下了。<br>仔细思考之后，发现产生影响的电线杆数量，其实就是 <span class="math-inline">\(\max(t_1,t_2)\)</span> 对应的电线杆在这一块的小根笛卡尔树上的深度。（假设根深度为 <span class="math-inline">\(0\)</span>）</p>
+<h2 id="实现细节"><a href="#实现细节" class="headerlink" title="实现细节"></a>实现细节</h2><p>单调栈与差分怎么求 dep<br>你的 add 可以理解为每根杆给自己的所有后代贡献一层深度。</p>
+<p>对位置 <span class="math-inline">\(i\)</span>，用单调栈找到组内左右最近、地震时刻比 <span class="math-inline">\(t_i\)</span> 更早的位置 <span class="math-inline">\(L_i,R_i\)</span>。若某侧没有，就取组外紧邻的虚拟位置。<span class="math-inline">\(i\)</span> 的笛卡尔树子树恰好覆盖 <span class="math-inline">\([L_i+1,R_i-1]\)</span>。这是因为 <span class="math-inline">\(i\)</span> 是位置 <span class="math-inline">\(j\)</span> 的祖先，当且仅当 <span class="math-inline">\(t_i\)</span> 是从 <span class="math-inline">\(i\)</span> 到 <span class="math-inline">\(j\)</span> 这段区间的最小值。向两边扩展时，碰到第一根更早的杆就必须停下。</p>
+<p>于是可以给整棵子树的区间加 <span class="math-inline">\(1\)</span>，最后统一减掉节点自己贡献的那一层。</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">++add[L[i] + <span class="number">1</span>];</span><br><span class="line">--add[R[i]];</span><br></pre></td></tr></table></figure>
+<p>按坐标顺序对 add 求前缀和，当前位置的前缀和减 <span class="math-inline">\(1\)</span> 就是深度。若 dep 按地震编号存，就把这个值写到 dep[t[i]]。</p>
+<p>这部分还可以再缩短。两趟单调栈可以直接数祖先。从左往右扫到 <span class="math-inline">\(i\)</span> 时，弹掉时刻比 <span class="math-inline">\(t_i\)</span> 晚的杆，入栈前剩下的杆恰好是 <span class="math-inline">\(i\)</span> 左侧的祖先。理由是栈保留了从当前位置向左遇到的区间最小值，而成为 <span class="math-inline">\(i\)</span> 的祖先还要求时刻比 <span class="math-inline">\(t_i\)</span> 早。从右往左再做一遍，两次栈长相加就是 dep。<br>update&#x2F;dfs 在维护什么，以及怎么省掉它<br>用你代码里的区间乘来写时，线段树的下标是地震时刻。某组的累计方案数只会在本组的地震时刻变化。如果它在时刻 <span class="math-inline">\(u\)</span> 更新，下一次在 <span class="math-inline">\(v\)</span> 更新，那么更新后的值就是这组在整个 <span class="math-inline">\([u,v-1]\)</span> 上的乘积因子。调用 update，把这个因子乘到对应区间即可。第一次更新之前因子为 <span class="math-inline">\(0\)</span>，最后一次更新后的因子一直用到 <span class="math-inline">\(N\)</span>。</p>
+<p>所有组的区间更新结束后才需要读答案，因此 update 只需把乘数记在完全覆盖的节点上。最后 dfs 从根向下累乘标记，走到叶子 <span class="math-inline">\(t\)</span> 时，沿途乘积就是 <span class="math-inline">\(F(t)\)</span>。</p>
+<p>更简洁的写法是直接按地震时刻扫描。时刻 <span class="math-inline">\(t\)</span> 只会给所属组的 <span class="math-inline">\(S_g\)</span> 加上 ways[t]，所以从全局乘积中移除这个组的旧值，再乘进新值即可。实现时维护非零因子的乘积与零因子的个数。移除非零旧值时乘逆元，零因子则只改计数。如此就能把整套 update&#x2F;dfs 换成一个循环。</p>
+<p>组内统计用单调栈共 <span class="math-inline">\(O(N)\)</span>。原来的区间乘版本连同排序总计 <span class="math-inline">\(O(N\log N)\)</span>。改用时间扫描后，若每次用快速幂求逆元，总时间为 <span class="math-inline">\(O(N\log N+N\log P)\)</span>，其中 <span class="math-inline">\(P&#x3D;998244353\)</span>。两种写法的空间都是 <span class="math-inline">\(O(N)\)</span>。</p>
 
       
     </div>
