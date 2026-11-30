@@ -178,7 +178,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">57</span>
+          <span class="site-state-item-count">58</span>
           <span class="site-state-item-name">posts</span>
         </a>
       </div>
@@ -210,6 +210,176 @@
     </div>
 
     <div class="main-inner index posts-expand">
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://wdwsy.github.io/2026/11/30/%E6%AF%8F%E5%91%A8%E9%A2%98%E8%A7%A3%E6%89%93%E7%A3%A8/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.png">
+      <meta itemprop="name" content="wdwsy">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="wdwsy's Blog">
+      <meta itemprop="description" content="算法竞赛、C++、OI 技术分享">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | wdwsy's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2026/11/30/%E6%AF%8F%E5%91%A8%E9%A2%98%E8%A7%A3%E6%89%93%E7%A3%A8/" class="post-title-link" itemprop="url">每周题解打磨</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+      
+
+      <time title="Created: 2026-11-30 17:52:23 / Modified: 18:06:05" itemprop="dateCreated datePublished" datetime="2026-11-30T17:52:23+08:00">2026-11-30</time>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <h1 id="AT-abc424-g-ABC424G-Set-list"><a href="#AT-abc424-g-ABC424G-Set-list" class="headerlink" title="AT_abc424_g [ABC424G] Set list"></a><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/AT_abc424_g">AT_abc424_g [ABC424G] Set list</a></h1><p>应该是比较简单的题目。但是没有想到。</p>
+<p>考虑刻画过程，不妨假设一个一个选。<br>先来选最大的，那么发现 <span class="math-inline">\(\sum_{i&#x3D;1}^{n} [a_i\geq 1]\)</span> 一定要大于等于当前的 <span class="math-inline">\(b_1\)</span>。<br>然后是次大的，不难发现，<span class="math-inline">\(\sum-{i&#x3D;1}^{n} \min(a_i,2)\)</span> 一定要大于等于当前的 <span class="math-inline">\(b_1+b_2\)</span>。</p>
+<p>以次类推，我们就能够得到所有条件，那么就使用背包，在每次加入的时候检查一下条件是否满足就好。</p>
+<h1 id="P5304-GXOI-GZOI2019-旅行者"><a href="#P5304-GXOI-GZOI2019-旅行者" class="headerlink" title="P5304 [GXOI&#x2F;GZOI2019] 旅行者"></a><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P5304">P5304 [GXOI&#x2F;GZOI2019] 旅行者</a></h1><p>标准做法是二进制，然后每一位做一边 dijkstra 时间是 <span class="math-inline">\(O(n\log^2 n)\)</span> 的。</p>
+<p>还有一个更快的做法就是在正图和反图上分别跑一次 dijkstra 然后枚举一条边，两端颜色不一样就统计到答案里面。<br>不难发现这是正确的。</p>
+<h1 id="AT-abc389-g-ABC389G-Odd-Even-Graph"><a href="#AT-abc389-g-ABC389G-Odd-Even-Graph" class="headerlink" title="AT_abc389_g [ABC389G] Odd Even Graph"></a><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/AT_abc389_g">AT_abc389_g [ABC389G] Odd Even Graph</a></h1><p>计数题。</p>
+<p>有两个做法，一个是标准做法，思路比较自然，这里重点讲一讲，比较难想到的部分。</p>
+<p>首先一个我们不需要设置一个 dp 维度来表示当前在第几层。<br>因为我们实际上关系的只是当前在奇数&#x2F;偶数层。</p>
+<h2 id="O-n-8-官方题解做法"><a href="#O-n-8-官方题解做法" class="headerlink" title="\(O(n^8)\) 官方题解做法"></a><span class="math-inline">\(O(n^8)\)</span> 官方题解做法</h2><p>官方题解是设 <span class="math-inline">\(f_{i,j,k,l,t}\)</span> 表示一共选择了 <span class="math-inline">\(i\)</span> 个点，上一层选择了 <span class="math-inline">\(j\)</span> 个点，偶数层一共选择了 <span class="math-inline">\(k\)</span> 个点，一共选择了 <span class="math-inline">\(l\)</span> 条边，当前在 <span class="math-inline">\(t&#x3D;0\)</span> 偶数 <span class="math-inline">\(t&#x3D;1\)</span> 奇数层。<br>再预处理出一个辅助数组 <span class="math-inline">\(g_{i,j,l}\)</span> 表示上一层为 <span class="math-inline">\(i\)</span>，最后一层选择了 <span class="math-inline">\(i\)</span> 个点，新增加的一层需要选择 <span class="math-inline">\(j\)</span> 个点，<span class="math-inline">\(l\)</span> 条边的方案数。转移比较简单。</p>
+<h2 id="民间-O-n-7-做法"><a href="#民间-O-n-7-做法" class="headerlink" title="民间 \(O(n^7)\) 做法"></a>民间 <span class="math-inline">\(O(n^7)\)</span> 做法</h2><p>我们考虑设置 <span class="math-inline">\(f_{i,j,k,l,t}\)</span> 表示一共选择了 <span class="math-inline">\(i\)</span> 个点，上一层选择了 <span class="math-inline">\(j\)</span> 个点，偶数层一共选择了 <span class="math-inline">\(k\)</span> 个点，一共存在 <span class="math-inline">\(l\)</span> 条自由边（随意选或者不选），当前在 <span class="math-inline">\(t&#x3D;0\)</span> 偶数 <span class="math-inline">\(t&#x3D;1\)</span> 奇数层。</p>
+<p>这里自由边是这个做法的精髓，因为这个做法最后归纳到只有自由边和一定不选的边。</p>
+<p>考虑自由边都在哪里。<br>我们把新加入一层的边过程分为两个部分 </p>
+<ol>
+<li>新加入层之间的边，他们都一定是自由边。</li>
+<li>新加入的层和上一层之间的边，每一个点都要和上一层直接连接至少一条边。</li>
+</ol>
+<p>我们发现第二个非常不符合我们的状态，所以考虑容斥，钦定一共的 <span class="math-inline">\(j_1\)</span> 个新增点中有 <span class="math-inline">\(j_1-j_2\)</span> 个点不连通。乘上容斥系数 <span class="math-inline">\((-1)^{j_1-j_2}{j_1\choose j_2}\)</span>。<br>转移为 </p>
+<div class="math-display">\[(-1)^{j_1-j_2}{j_1\choose j_2}{n-i\choose j_1}f_{i,j,k,l,t}\rightarrow f_{i+j_1,j_1,k+tj_1,l+j\times j_2+\frac{1}{2}j_1(j_1-1),1-t}\]</div>
+<p>最后还原答案</p>
+<div class="math-display">\[\operatorname{ans}_M
+&#x3D;
+\sum_{j,l,t} f_{n,j,n&#x2F;2,l,t}\binom lM.\]</div>
+<h1 id="AT-abc434-g-ABC434G-Keyboard"><a href="#AT-abc434-g-ABC434G-Keyboard" class="headerlink" title="AT_abc434_g [ABC434G] Keyboard"></a><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/AT_abc434_g">AT_abc434_g [ABC434G] Keyboard</a></h1><p><strong>核心做法：单边递归线段树。</strong> 每个节点存 <span class="math-inline">\((a,b,x)\)</span>，分别表示区间从空串执行后留下的数字串的模值、长度，以及还需要向左删除的次数。合并时，先从左儿子的结果末尾删掉右儿子的 <span class="math-inline">\(x\)</span> 位，再拼上右儿子的结果。</p>
+<p><code>calc(u,d)</code> 表示从节点 <span class="math-inline">\(u\)</span> 的<strong>结果串</strong>末尾再删 <span class="math-inline">\(d\)</span> 位。先判断能否直接删光，否则看这次删除有没有越过左右两部分的分界，只递归一个儿子。</p>
+<h2 id="写关键函数时踩的坑"><a href="#写关键函数时踩的坑" class="headerlink" title="写关键函数时踩的坑"></a>写关键函数时踩的坑</h2><table>
+<thead>
+<tr>
+<th>写错的地方</th>
+<th>复习时记住</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pushup</code> 传了 <code>t[u].x</code></td>
+<td>删左边的是<strong>右儿子</strong>的欠删，传 <code>t[rs].x</code>。</td>
+</tr>
+<tr>
+<td>往左递归直接传 <code>d</code></td>
+<td>先扣掉这次删光右侧用掉的 <span class="math-inline">\(b_R\)</span> 位，再补上合并时左侧已经被删的 <span class="math-inline">\(x_R\)</span> 位。传 <span class="math-inline">\(x_R+d-b_R\)</span>。</td>
+</tr>
+<tr>
+<td>往右递归直接拼 <code>t[ls]</code></td>
+<td>要拼的是<strong>截断后的左串</strong>。用 <code>t[u] - t[rs]</code> 去掉右侧后缀，模值是 <span class="math-inline">\((a_u-a_R)10^{-b_R}\)</span>，预处理逆幂后 <span class="math-inline">\(O(1)\)</span>。减法继承父节点的欠删，拼接继承左操作数的欠删。</td>
+</tr>
+<tr>
+<td>删光时返回 <code>{0, 0, d}</code></td>
+<td>原有欠删要保留，本次请求先用掉 <span class="math-inline">\(b_u\)</span> 次。返回 <code>{0, 0, x_u + d - b_u}</code>。</td>
+</tr>
+</tbody></table>
+<p><strong>手算自检</strong>用 <code>123 | B45</code>。合并结果是 <code>1245</code>，再删一位得 <code>124</code>，再删两位得 <code>12</code>。这两个结果刚好检查 <code>calc</code> 的两个分支。</p>
+<p>查询按<strong>从右到左</strong>的顺序合并线段树节点。单点修改和区间查询都是 <span class="math-inline">\(O(\log^2 N)\)</span>，空间 <span class="math-inline">\(O(N)\)</span>。判断空串看长度 <span class="math-inline">\(b\)</span>。</p>
+<h1 id="CF2021E3-Digital-Village-Extreme-Version"><a href="#CF2021E3-Digital-Village-Extreme-Version" class="headerlink" title="CF2021E3 Digital Village (Extreme Version)"></a><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/CF2021E3">CF2021E3 Digital Village (Extreme Version)</a></h1><h2 id="可并堆维护凸包做法"><a href="#可并堆维护凸包做法" class="headerlink" title="可并堆维护凸包做法"></a>可并堆维护凸包做法</h2><p>找性质然后 dp 题。</p>
+<p>肯定首先是只用保留最小生成树上的边，所以本质是一个树上问题。</p>
+<p>然后发现实际上只会在所有 <span class="math-inline">\(p\)</span> 需求点的位置上放置服务器就足够了，如果不是这样可以调整到此状态。</p>
+<p>考虑最大值这个事情还是太复杂了。<br>所以按照边权升序建立 kruskal 重构树。这样延迟就是需求点和服务器之间 lca 的点值。</p>
+<p>然后考虑直接用 dp 解决问题。<br>设置 <span class="math-inline">\(f_{i,j}\)</span> 表示在节点 <span class="math-inline">\(i\)</span>，选择 <span class="math-inline">\(j\)</span> 个服务器的最小延迟和是多少。</p>
+<p>转移就是把左右子树闵可夫斯基和起来。</p>
+<p>但是注意,我们要在 <span class="math-inline">\(u\)</span> 回溯之前设置 <span class="math-inline">\(f_{u,0}&#x3D;w_{fa}\times sz_u\)</span>，因为对于 <span class="math-inline">\(fa\)</span> 来说，如果这个子树不选就对应了 <span class="math-inline">\(f_{u,0}\)</span>，而 <span class="math-inline">\(f_{u,0}\)</span> 原来等于 <span class="math-inline">\(w_u\times sz_u\)</span>，显然值不对。</p>
+<p>这样特殊设置之后就出现了一个新的问题，这样 <span class="math-inline">\(f_{u,*}\)</span> 还是凸的么。显然是满足的，因为我们根据 kruskal 重构树的性质，显然有 <span class="math-inline">\(w_{fa}\geq w_u\)</span>，也就是说，这个调整只是让 <span class="math-inline">\(f_{u,0}\)</span> 增加了，增加了 <span class="math-inline">\(f_{u,0}-f_{u,1}\)</span>，让第一段的差值更大，既然原来的 <span class="math-inline">\(f_{u,0}-f{u,1}&gt;f_{u,1}-f{u,2}\)</span> 都是满足的，现在增大了 <span class="math-inline">\(f_{u,0}\)</span> 肯定仍然满足<br>凸性。</p>
+<h2 id="按路径权值做长链剖分做法"><a href="#按路径权值做长链剖分做法" class="headerlink" title="按路径权值做长链剖分做法"></a>按路径权值做长链剖分做法</h2><h3 id="符号"><a href="#符号" class="headerlink" title="符号"></a>符号</h3><ul>
+<li><span class="math-inline">\(r\)</span> 是 Kruskal 重构树的根，<span class="math-inline">\(w_u\)</span> 是节点 <span class="math-inline">\(u\)</span> 的合并权值，叶子的权值为 <span class="math-inline">\(0\)</span>。记 <span class="math-inline">\(W&#x3D;w_r\)</span>。</li>
+<li><span class="math-inline">\(D\)</span> 是需求叶子的集合，<span class="math-inline">\(p&#x3D;|D|\)</span>。<span class="math-inline">\(T_u\)</span> 表示 <span class="math-inline">\(u\)</span> 的子树，<span class="math-inline">\(c_u&#x3D;|D\cap T_u|\)</span> 是其中的需求点数。</li>
+<li><span class="math-inline">\(S\)</span> 是选中的服务器叶子集合。对需求点 <span class="math-inline">\(x\)</span>，记 <span class="math-inline">\(y_x\)</span> 为它从自己往上走时遇到的第一个满足 <span class="math-inline">\(S\cap T_{y_x}\ne\varnothing\)</span> 的节点。<span class="math-inline">\(x\)</span> 的实际延迟就是 <span class="math-inline">\(w_{y_x}\)</span>。</li>
+</ul>
+<h3 id="把贡献拆到每一条边上"><a href="#把贡献拆到每一条边上" class="headerlink" title="把贡献拆到每一条边上"></a>把贡献拆到每一条边上</h3><p>先把每个需求点的延迟都记成根权 <span class="math-inline">\(W\)</span>，以 <span class="math-inline">\(pW\)</span> 为总基准代价。确定服务器位置后，需求点 <span class="math-inline">\(x\)</span> 实际只需支付 <span class="math-inline">\(w_{y_x}\)</span>，因此省下了 <span class="math-inline">\(W-w_{y_x}\)</span>。</p>
+<p>沿着 <span class="math-inline">\(r\)</span> 到 <span class="math-inline">\(y_x\)</span> 的路径往下走，每经过一条边 <span class="math-inline">\(\mathrm{fa}(u)\to u\)</span>，就把这一段降幅 <span class="math-inline">\(w_{\mathrm{fa}(u)}-w_u\)</span> 记到这条边上。把沿途的降幅相加，中间的权值逐项抵消：</p>
+<div class="math-display">\[W-w_{y_x}
+&#x3D;
+\sum_{\mathrm{fa}(u)\to u\ \text{在 }r\to y_x\text{ 的路径上}}
+\bigl(w_{\mathrm{fa}(u)}-w_u\bigr).\]</div>
+<p>现在固定一条边 <span class="math-inline">\(\mathrm{fa}(u)\to u\)</span>，反过来数<strong>有多少个需求点会经过这条边</strong>。</p>
+<ul>
+<li>如果 <span class="math-inline">\(T_u\)</span> 里有服务器，那么对 <span class="math-inline">\(T_u\)</span> 里的每个需求点 <span class="math-inline">\(x\)</span>，<span class="math-inline">\(u\)</span> 已经是一个含服务器的祖先。最靠近 <span class="math-inline">\(x\)</span> 的那个 <span class="math-inline">\(y_x\)</span> 必然在 <span class="math-inline">\(u\)</span> 或更深处，所以 <span class="math-inline">\(r\to y_x\)</span> 一定经过这条边。这样的需求点共有 <span class="math-inline">\(c_u\)</span> 个。</li>
+<li>如果 <span class="math-inline">\(T_u\)</span> 里没有服务器，那么 <span class="math-inline">\(T_u\)</span> 里的需求点都要到 <span class="math-inline">\(u\)</span> 的上方才会找到含服务器的祖先。它们的 <span class="math-inline">\(r\to y_x\)</span> 都在这条边上方结束。子树外的需求点也不会经过这条边，所以这一项贡献为 <span class="math-inline">\(0\)</span>。</li>
+</ul>
+<p>因此，这条边一旦被某台服务器到根的路径覆盖，就固定贡献</p>
+<div class="math-display">\[d_u&#x3D;c_u\bigl(w_{\mathrm{fa}(u)}-w_u\bigr).\]</div>
+<p>同一条边即使被多台服务器覆盖，其中能享受这段降幅的需求点仍然是那 <span class="math-inline">\(c_u\)</span> 个，所以只计一次。把边的收益 <span class="math-inline">\(d_u\)</span> 记在下端点 <span class="math-inline">\(u\)</span> 上，再设 <span class="math-inline">\(d_r&#x3D;0\)</span>，问题就变成了<strong>选 <span class="math-inline">\(k\)</span> 条根到叶子的路径，最大化并集点权和</strong>。原题答案是 <span class="math-inline">\(pW\)</span> 减去这份收益。</p>
+<h3 id="按路径权值做长链剖分"><a href="#按路径权值做长链剖分" class="headerlink" title="按路径权值做长链剖分"></a>按路径权值做长链剖分</h3><p>只考虑含需求点的子树。设 <span class="math-inline">\(g_u\)</span> 为从 <span class="math-inline">\(u\)</span> 出发走到某个需求叶子的最大路径权值和。叶子取 <span class="math-inline">\(g_u&#x3D;d_u\)</span>，内部节点取 <span class="math-inline">\(g_u&#x3D;d_u+\max_v g_v\)</span>，并把取得最大值的儿子 <span class="math-inline">\(v\)</span> 设为重儿子。</p>
+<p>根和每个轻儿子都是链顶。从链顶 <span class="math-inline">\(u\)</span> 沿重儿子走到叶子，就得到一条收益为 <span class="math-inline">\(g_u\)</span> 的链。选中链尾叶子后，这条链被覆盖，从链上分出去的轻儿子子树形成新的未覆盖块。每个块里收益最大的路径，就是从块根出发的重链。</p>
+<p>一条轻儿子链的收益，至多等于分叉点沿重儿子继续走的收益，所以父链的收益至少和子链一样大。于是可以把所有链的收益直接降序排序，并列时按父链优先理解。轮到某条链时，它上方的路径已经覆盖，本次新增收益正好是整条链的权值和。</p>
+<p>从 <span class="math-inline">\(pW\)</span> 开始依次减去排序后的链收益，就得到每个 <span class="math-inline">\(k\)</span> 的答案。建好重构树后，剖分用时 <span class="math-inline">\(O(n)\)</span>，共有 <span class="math-inline">\(p\)</span> 条链，排序用时 <span class="math-inline">\(O(p\log p)\)</span>。</p>
+<h2 id="kruskal-重构树写法技巧"><a href="#kruskal-重构树写法技巧" class="headerlink" title="kruskal 重构树写法技巧"></a>kruskal 重构树写法技巧</h2><p>kruskal 重构树满足叶子都在 <span class="math-inline">\(1\sim n\)</span>，而且所有点都满足 <span class="math-inline">\(fa_{u}&gt;u\)</span> 所以可以不写 dfs，直接从 <span class="math-inline">\(1\rightarrow n\)</span> 遍历。</p>
+<h1 id="CF2025F-Choose-Your-Queries"><a href="#CF2025F-Choose-Your-Queries" class="headerlink" title="CF2025F Choose Your Queries"></a><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/CF2025F">CF2025F Choose Your Queries</a></h1><h2 id="图论建模"><a href="#图论建模" class="headerlink" title="图论建模"></a>图论建模</h2><p>把 <span class="math-inline">\((x_i,y_i)\)</span> 之间连接无向边。<br>那么两条有公共顶点的边就可以配对，然后都选择这个公共顶点操作，一个 <span class="math-inline">\(+1\)</span> 一个 <span class="math-inline">\(-1\)</span> 即可。</p>
+<h2 id="答案下界"><a href="#答案下界" class="headerlink" title="答案下界"></a>答案下界</h2><p>每一个连通块分别考虑，如果一个连通块中有奇数条边，就对答案贡献 <span class="math-inline">\(1\)</span>，否则贡献 <span class="math-inline">\(0\)</span>。</p>
+<h2 id="达到下界的构造"><a href="#达到下界的构造" class="headerlink" title="达到下界的构造"></a>达到下界的构造</h2><p>拉出一个 dfs 树。<br>由于是无向图所以一定只有树边和返祖边。</p>
+<p>考虑剥叶子构造。</p>
+<p>考虑当前一个叶子，如果有 <span class="math-inline">\(\geq 2\)</span> 条反祖边，那么就把这两个边配对，然后删除。<br>否则，如果只有一个返祖边，那么就把 (u,fa_u) 的树边和这个返祖边配对<br>如果没有返祖边了，那么就把这个边挂在 <span class="math-inline">\(fa_u\)</span>，并且在 <span class="math-inline">\(fa_u\)</span> 的时候优先选择这条边配对，容易证明这条边一定会被配对，不会移动到 <span class="math-inline">\(fa_{fa_u}\)</span>。</p>
+<h1 id="CF1989F-Simultaneous-Coloring"><a href="#CF1989F-Simultaneous-Coloring" class="headerlink" title="CF1989F Simultaneous Coloring"></a><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/CF1989F">CF1989F Simultaneous Coloring</a></h1><p>很 educational 的题目。让我 recall 起了 short but scary</p>
+<p>首先发现，我们可以把所有行和列看成点，然后每次固定要求的颜色其实就是要求某一行在在某一列之前&#x2F;后操作。</p>
+<p>同时我们发现，所有行列都操作恰好一次，不会改变有无解的性质，也不会造成代价增加。</p>
+<ul>
+<li>如果同一行列操作超过一次，那么只保留最后一次。</li>
+<li>如果一次都没有操作，可以放在最前面的时刻单独操作一次，代价为 <span class="math-inline">\(0\)</span>。</li>
+</ul>
+<p>所以我们就转化成了图论问题，所有边都是有向边。对于一个强连通分量里面的点，他们必须一起操作。<br>所以不难发现，我们的代价就是每一个强连通分量的平方和，除了大小为 <span class="math-inline">\(1\)</span> 的强连通分量贡献为 <span class="math-inline">\(0\)</span>。</p>
+<p>那么现在的问题就是，每一个时刻加入一个有向边，求所有点数 <span class="math-inline">\(\geq 2\)</span> 强连通分量大小的平方和。</p>
+<p>考虑这个东西不好动态维护。<br>所以考虑整体二分。</p>
+<p>二分一个时刻 <span class="math-inline">\(mid\)</span><br>只加入 <span class="math-inline">\(\leq mid\)</span> 时刻的边，跑一遍 tarjan。</p>
+<p>那么对于 <span class="math-inline">\(\leq mid\)</span> 的询问，当前把 <span class="math-inline">\(\leq mid\)</span> 的边都加入，还是不在一个强连通分量的点，再也不可能在一个强连通分量里面了。<br>所以这个部分只需要保留 <span class="math-inline">\(\leq mid\)</span> 并且两段都在同一个强连通分量的边。</p>
+<p>对于 <span class="math-inline">\(&gt; mid\)</span> 的询问，两端已经在同一个强连通分量的已经没用了，因为他们现在已经是一个点了，没有必要加入自环。<br>那么就把所有两端不在同一个强连通分量的边加入就好了。</p>
+<p>那么分析一下复杂度，每一层一定不超过 <span class="math-inline">\(q\)</span> 条边，所以最后复杂度只有 <span class="math-inline">\(O(q\log q)\)</span>。</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
 
     
 
@@ -1446,207 +1616,6 @@ h_i(t)&#x3D;\sum_{\substack{i&lt;j\le t\\j\text{ 为左端点}}}2^{-c(i,j)}.\]</
 <p>这些数与 $x$ 一起就足以确定整个集合的 $\gcd$：因为 $x$ 已经排除了不属于它的质因子，而对于 $x$ 中的每种质因子，我们又保证取到了整个集合中的最小指数。</p>
 <p>由于每个数至多有 $8$ 种不同质因子，因此最多只需要 $9$ 个数，就能表示任意集合的 $\gcd$。再结合 Min-Max 容斥，每次计算最多只需要 $2^9-1$ 次操作。</p>
 <p>这样就将原本指数级的计算规模压缩到了常数。</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://wdwsy.github.io/2026/11/03/CSR-%E7%B4%A7%E5%AF%86%E5%AD%98%E5%82%A8%E6%A0%91%E7%9A%84%E6%96%B9%E5%BC%8F/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.png">
-      <meta itemprop="name" content="wdwsy">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="wdwsy's Blog">
-      <meta itemprop="description" content="算法竞赛、C++、OI 技术分享">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | wdwsy's Blog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/11/03/CSR-%E7%B4%A7%E5%AF%86%E5%AD%98%E5%82%A8%E6%A0%91%E7%9A%84%E6%96%B9%E5%BC%8F/" class="post-title-link" itemprop="url">CSR--紧密存储树的方式</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-      
-
-      <time title="Created: 2026-11-03 13:46:56 / Modified: 13:47:18" itemprop="dateCreated datePublished" datetime="2026-11-03T13:46:56+08:00">2026-11-03</time>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>CSR 和链式前向星都是竞赛中常用的图存储方式。对于树而言，两者的时间复杂度都是 $O(n)$，但在<strong>空间占用、内存连续性、建图方式和遍历效率</strong>上存在区别。</p>
-<p>可以先给出一个结论：</p>
-<p><strong>CSR 可以理解为一种更加紧凑的前向星存储方式。它省去了每条边的 <code>nxt</code> 指针，将同一个点的所有出边连续存储。</strong></p>
-<h2 id="1-链式前向星"><a href="#1-链式前向星" class="headerlink" title="1. 链式前向星"></a>1. 链式前向星</h2><p>链式前向星使用三个数组：</p>
-<ul>
-<li><code>head[u]</code>：点 $u$ 的第一条出边编号。</li>
-<li><code>to[i]</code>：第 $i$ 条边指向的点。</li>
-<li><code>nxt[i]</code>：第 $i$ 条边的下一条出边编号。</li>
-</ul>
-<p>例如，建一棵树：</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">const</span> <span class="type">int</span> N = <span class="number">100005</span>, M = <span class="number">200005</span>;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> head[N], to[M], nxt[M], cnt;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">add</span><span class="params">(<span class="type">int</span> u, <span class="type">int</span> v)</span> </span>&#123;</span><br><span class="line">    to[++cnt] = v;</span><br><span class="line">    nxt[cnt] = head[u];</span><br><span class="line">    head[u] = cnt;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">add_edge</span><span class="params">(<span class="type">int</span> u, <span class="type">int</span> v)</span> </span>&#123;</span><br><span class="line">    <span class="built_in">add</span>(u, v);</span><br><span class="line">    <span class="built_in">add</span>(v, u);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>遍历点 $u$ 的所有邻边：</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = head[u]; i; i = nxt[i]) &#123;</span><br><span class="line">    <span class="type">int</span> v = to[i];</span><br><span class="line">    <span class="comment">// ...</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>它的特点是：</p>
-<p>每条边通过 <code>nxt</code> 指针连接到下一条边，同一个点的邻边不一定在内存中连续。</p>
-<h2 id="2-CSR"><a href="#2-CSR" class="headerlink" title="2. CSR"></a>2. CSR</h2><p>CSR（Compressed Sparse Row）采用完全不同的存储方式。</p>
-<p>它使用两个核心数组：</p>
-<ul>
-<li><code>start[u]</code>：点 $u$ 的邻边在数组中的起始位置。</li>
-<li><code>to[i]</code>：按照点的编号，将所有邻边连续存储。</li>
-</ul>
-<p>对于每个点 $u$，它的所有邻边恰好位于：</p>
-<p>$$<br>to[start[u]],\ldots,to[start[u+1]-1]<br>$$</p>
-<p>例如，有如下邻接关系：</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">1: 2, 3</span><br><span class="line">2: 1, 4, 5</span><br><span class="line">3: 1</span><br><span class="line">4: 2</span><br><span class="line">5: 2</span><br></pre></td></tr></table></figure>
-
-<p>那么 CSR 可以存储为：</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">start: 0 2 5 6 7 8</span><br><span class="line"></span><br><span class="line">to:    2 3 | 1 4 5 | 1 | 2 | 2</span><br></pre></td></tr></table></figure>
-
-<p>其中：</p>
-<ul>
-<li>点 1 的邻边是 <code>to[0...1]</code>。</li>
-<li>点 2 的邻边是 <code>to[2...4]</code>。</li>
-<li>点 3 的邻边是 <code>to[5...5]</code>。</li>
-<li>点 4 的邻边是 <code>to[6...6]</code>。</li>
-<li>点 5 的邻边是 <code>to[7...7]</code>。</li>
-</ul>
-<p>遍历邻边非常简单：</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = start[u]; i &lt; start[u + <span class="number">1</span>]; i++) &#123;</span><br><span class="line">    <span class="type">int</span> v = to[i];</span><br><span class="line">    <span class="comment">// ...</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>注意，这里的 <code>start</code> 长度为 $n+1$。</p>
-<h3 id="如何建-CSR？"><a href="#如何建-CSR？" class="headerlink" title="如何建 CSR？"></a>如何建 CSR？</h3><p>一般分为三个步骤。</p>
-<p><strong>第一步：统计每个点的度数。</strong></p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="function">vector&lt;<span class="type">int</span>&gt; <span class="title">deg</span><span class="params">(n + <span class="number">1</span>)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> (<span class="keyword">auto</span> [u, v] : edges) &#123;</span><br><span class="line">    deg[u]++;</span><br><span class="line">    deg[v]++;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p><strong>第二步：计算前缀和。</strong></p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="function">vector&lt;<span class="type">int</span>&gt; <span class="title">start</span><span class="params">(n + <span class="number">2</span>)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i &lt;= n; i++) &#123;</span><br><span class="line">    start[i + <span class="number">1</span>] = start[i] + deg[i];</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>此时，点 $u$ 的邻边应该存放在：</p>
-<p>$$<br>[start[u],start[u+1])<br>$$</p>
-<p><strong>第三步：填充邻接表。</strong></p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">vector&lt;<span class="type">int</span>&gt; cur = start;</span><br><span class="line"><span class="function">vector&lt;<span class="type">int</span>&gt; <span class="title">to</span><span class="params">(<span class="number">2</span> * (n - <span class="number">1</span>))</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> (<span class="keyword">auto</span> [u, v] : edges) &#123;</span><br><span class="line">    to[cur[u]++] = v;</span><br><span class="line">    to[cur[v]++] = u;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>至此建图完成。</p>
-<h2 id="3-两者的区别"><a href="#3-两者的区别" class="headerlink" title="3. 两者的区别"></a>3. 两者的区别</h2><table>
-<thead>
-<tr>
-<th>比较项目</th>
-<th>链式前向星</th>
-<th>CSR</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>存储数组</td>
-<td><code>head, to, nxt</code></td>
-<td><code>start, to</code></td>
-</tr>
-<tr>
-<td>空间复杂度</td>
-<td>$O(n+m)$</td>
-<td>$O(n+m)$</td>
-</tr>
-<tr>
-<td>是否连续存储邻边</td>
-<td>不保证</td>
-<td>是</td>
-</tr>
-<tr>
-<td>建图方式</td>
-<td>直接插入</td>
-<td>统计度数、前缀和、填充</td>
-</tr>
-<tr>
-<td>动态加边</td>
-<td>支持 $O(1)$</td>
-<td>不方便</td>
-</tr>
-<tr>
-<td>遍历邻边</td>
-<td>沿 <code>nxt</code> 跳转</td>
-<td>连续遍历</td>
-</tr>
-<tr>
-<td>内存局部性</td>
-<td>相对较差</td>
-<td>较好</td>
-</tr>
-</tbody></table>
-<h3 id="空间占用"><a href="#空间占用" class="headerlink" title="空间占用"></a>空间占用</h3><p>这是一个比较重要的区别。</p>
-<p>假设使用 <code>int</code> 存储，且是无向树，那么共有 $2(n-1)$ 条有向边。</p>
-<p>链式前向星需要：</p>
-<ul>
-<li><code>head</code>：$n$ 个整数。</li>
-<li><code>to</code>：$2(n-1)$ 个整数。</li>
-<li><code>nxt</code>：$2(n-1)$ 个整数。</li>
-</ul>
-<p>总计约 $5n$ 个整数。</p>
-<p>CSR 需要：</p>
-<ul>
-<li><code>start</code>：$n+1$ 个整数。</li>
-<li><code>to</code>：$2(n-1)$ 个整数。</li>
-</ul>
-<p>总计约 $3n$ 个整数。</p>
-<p>因此，CSR 的空间占用明显更小，尤其是在大规模图上。</p>
-<h3 id="遍历效率"><a href="#遍历效率" class="headerlink" title="遍历效率"></a>遍历效率</h3><p>CSR 通常具有更好的缓存局部性。</p>
-<p>链式前向星遍历邻边时，需要不断读取 <code>nxt[i]</code>，再跳转到下一条边。</p>
-<p>而 CSR 中，同一个点的邻边连续存储，遍历时基本上就是顺序访问内存。</p>
-<p>因此，在大量 DFS、BFS 或者反复遍历邻接表的场景中，CSR 通常具有一定的性能优势。</p>
-<hr>
-<h2 id="4-竞赛中应该怎么选择？"><a href="#4-竞赛中应该怎么选择？" class="headerlink" title="4. 竞赛中应该怎么选择？"></a>4. 竞赛中应该怎么选择？</h2><p>我的建议是：</p>
-<ul>
-<li><strong>普通图论题</strong>：链式前向星足够，写起来简单。</li>
-<li><strong>大规模静态树</strong>：优先考虑 CSR，尤其是空间和常数比较敏感时。</li>
-<li><strong>需要动态加边</strong>：使用链式前向星。</li>
-<li><strong>需要反复遍历整棵树</strong>：CSR 通常更有优势。</li>
-</ul>
-<p>特别值得注意的是：</p>
-<p>CSR 并不是什么新的图论算法，它只是改变了邻接表的内存布局。</p>
-<p>两者的遍历复杂度完全相同，都是 $O(n+m)$。CSR 的优势主要来自于减少存储空间，以及提高内存访问的连续性。</p>
-<p><strong>如果你在做 IOI、CEOI 等大规模静态树题，我认为值得养成使用 CSR 的习惯。</strong></p>
 
       
     </div>
