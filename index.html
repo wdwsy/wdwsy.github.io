@@ -868,7 +868,7 @@ $$
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">Edited on</span>
-      <time title="Modified: 2026-12-13 22:25:01" itemprop="dateModified" datetime="2026-12-13T22:25:01+08:00">2026-12-13</time>
+      <time title="Modified: 2026-12-16 16:11:20" itemprop="dateModified" datetime="2026-12-16T16:11:20+08:00">2026-12-16</time>
     </span>
 
   
@@ -1016,7 +1016,27 @@ $$
 <p>注意，这里完全搜索指的是已经推出栈之后才叫完全搜索完毕，还在栈里面的不算。</p>
 <p>然后考虑一个状态 <span class="math-inline">\((c_1,u)\)</span>，在搜索的时候，如果还在栈中，如果再次访问节点 <span class="math-inline">\(u\)</span>，如果和 <span class="math-inline">\(c_1\)</span> 颜色一样，那么直接成环了，否则如果下一次再访问节点 <span class="math-inline">\(u\)</span> 的时候，无论这个节点颜色是啥，都一定能成环了。所以，在一个状态中只会访问 <span class="math-inline">\(O(1)\)</span> 次这个点。</p>
 <p>所以我们直接这样搜索，复杂度只有 <span class="math-inline">\(O(n)\)</span>。可以证明一个位置不会被搜索超过三次。</p>
+<h1 id="25274-纸牌游戏"><a href="#25274-纸牌游戏" class="headerlink" title="25274. 纸牌游戏"></a><a target="_blank" rel="noopener" href="https://qoj.ac/problem/25274/statement/zh_cn">25274. 纸牌游戏</a></h1><p>2026 CTT集训队选拔 Day1 A</p>
+<p>感觉其实不是很难，但是我没有做出来。</p>
+<p>这个题目，我一开始想要 dp，但是想一会儿就应该会发现，需要记录的东西太多了，基本已经到了不可做的地步了。</p>
+<p>所以考虑换一条路，直接贪心呢？</p>
+<p>首先，考虑不断去找这个问题的下界。我们假设 <span class="math-inline">\(a\)</span> 序列的所有数字中，数字 <span class="math-inline">\(i\)</span> 出现了 <span class="math-inline">\(a_i\)</span> 次，那么答案至少是 </p>
+<div class="math-display">\[\sum_{i&#x3D;0}^{n-1} \max(0,k_i-a_i)\times c_i\]</div>
+<p>但是，稍微看看就知道这个下界不是很准，而且发现样例就不对了。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">2 4</span><br><span class="line">2 2</span><br><span class="line">1 0</span><br><span class="line">0 1</span><br><span class="line">2 5</span><br></pre></td></tr></table></figure>
 
+<p>这个例子中，如果按照我们的下界，应该是答案 <span class="math-inline">\(0\)</span>，但是显然不可能一次都不操作，正确答案是 <span class="math-inline">\(7\)</span>，还操作了 <span class="math-inline">\(2\)</span> 次。</p>
+<p>这是因为在第 <span class="math-inline">\(0\)</span> 堆的最后一张牌是 <span class="math-inline">\(0\)</span>，无论如何，抽中这个牌的时候，这一堆一定已经没有牌了，那么久发挥不了作用，导致 <span class="math-inline">\(v_0\)</span> 应该是 <span class="math-inline">\(1\)</span> 而不是 <span class="math-inline">\(2\)</span>。<br>这个推断在第 <span class="math-inline">\(1\)</span> 堆同样有效。</p>
+<p>所以我们发现在，这个问题的关键其实是那一堆先抽完，如果第 <span class="math-inline">\(i\)</span> 堆的最后一张牌是 <span class="math-inline">\(j\)</span>，那么如果想要让第 <span class="math-inline">\(i\)</span> 堆的最后一张牌正常发挥作用，那么第 <span class="math-inline">\(i\)</span> 堆就要比第 <span class="math-inline">\(j\)</span> 堆先抽完。</p>
+<p>我们把所有关系画出来，比如上面的关系，我们就 <span class="math-inline">\(i\rightarrow j\)</span> 连边。这样每一个点恰好一条出边。那么总共就构成了一颗内向基环森林。</p>
+<p>我们一定要解决所有环，要在环上找一个代价最小的边断掉。</p>
+<p>那么我们就得到了新的下界，答案其实就是这个，考虑证明。</p>
+<p>证明其实不难，但是我还是没有想出来。考虑反证，我们固定一个策略。首先，固定了断掉哪条边之后，就确定了每一堆的白嫖次数和购买次数，如果可以的白嫖次数大于 <span class="math-inline">\(k_j\)</span> 了，那么我们就看作白嫖了 <span class="math-inline">\(k_j\)</span> 次。那么对于每一个 <span class="math-inline">\(j\)</span> 都满足 <span class="math-inline">\(\tet{白嫖次数}+\text{购买次数}&#x3D;k_j\)</span>。那么我们就一直能白嫖就白嫖，白嫖不了就用购买次数购买。假设我们卡住了，那么对于剩下的堆，购买次数都为 <span class="math-inline">\(0\)</span>，所以只能靠互相白嫖。由于每一堆最后一张牌还没有拿走，那么这张牌指向的那一堆一定也没有取完，所以剩下的又构成了边点数量相同的内向基环森林了，和我们已经消除过环了矛盾。</p>
+<div class="note chatgpt"><p>给每个环删去一条边后，如果点数 <span class="math-inline">\(j\)</span> 的免费机会仍多于 <span class="math-inline">\(k_j\)</span>，就任选其中 <span class="math-inline">\(k_j\)</span> 个保留。若不足 <span class="math-inline">\(k_j\)</span>，就用预定的付费次数补齐。这样，每叠的「保留的免费次数 + 预定的付费次数」恰好等于牌数。接下来只使用这些保留的机会和预定的付费次数。</p>
+<p>假设还有牌时卡住了，桌上剩下 <span class="math-inline">\(R\)</span> 张牌。对每个未取空的叠，预定的付费次数已经用完，已取出的牌提供的免费机会也都用完了。因此，剩下的 <span class="math-inline">\(R\)</span> 次取牌，只能靠这 <span class="math-inline">\(R\)</span> 张尚未取出的牌提供机会。每张牌最多提供一次，所以每张剩余牌的机会都必须在保留名单里。</p>
+<p>特别地，每个未取空的叠，它的底牌还在，这张底牌提供的机会也被保留了。若它指向第 <span class="math-inline">\(j\)</span> 叠，那么第 <span class="math-inline">\(j\)</span> 叠的 <span class="math-inline">\(k_j\)</span> 个取牌名额里，有一个要等这张底牌取出后才能用。因此第 <span class="math-inline">\(j\)</span> 叠至多取了 <span class="math-inline">\(k_j-1\)</span> 张，也还没取空。</p>
+<p>于是，从任意一个未取空的叠出发，沿保留的底牌边走，每一步都会走到另一个未取空的叠。点数有限，最后必然走进一个环，和已经破环矛盾。</p>
+</div>
       
     </div>
 
