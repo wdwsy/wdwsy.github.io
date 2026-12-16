@@ -178,7 +178,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">58</span>
+          <span class="site-state-item-count">60</span>
           <span class="site-state-item-name">posts</span>
         </a>
       </div>
@@ -188,7 +188,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">25</span>
+        <span class="site-state-item-count">26</span>
         <span class="site-state-item-name">tags</span></a>
       </div>
   </nav>
@@ -210,6 +210,173 @@
     </div>
 
     <div class="main-inner index posts-expand">
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://wdwsy.github.io/2026/11/09/ds%E6%80%BB%E7%BB%93/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.png">
+      <meta itemprop="name" content="wdwsy">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="wdwsy's Blog">
+      <meta itemprop="description" content="算法竞赛、C++、OI 技术分享">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | wdwsy's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2026/11/09/ds%E6%80%BB%E7%BB%93/" class="post-title-link" itemprop="url">ds总结</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2026-11-09 18:42:12" itemprop="dateCreated datePublished" datetime="2026-11-09T18:42:12+08:00">2026-11-09</time>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://wdwsy.github.io/2026/11/04/2026%E5%B9%B411%E6%9C%884%E6%97%A5hsyfz%E5%A5%BD%E9%A2%98%E5%88%86%E4%BA%AB/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.png">
+      <meta itemprop="name" content="wdwsy">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="wdwsy's Blog">
+      <meta itemprop="description" content="算法竞赛、C++、OI 技术分享">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | wdwsy's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2026/11/04/2026%E5%B9%B411%E6%9C%884%E6%97%A5hsyfz%E5%A5%BD%E9%A2%98%E5%88%86%E4%BA%AB/" class="post-title-link" itemprop="url">2026年11月4日hsyfz好题分享</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+      
+
+      <time title="Created: 2026-11-04 21:54:05 / Modified: 21:55:56" itemprop="dateCreated datePublished" datetime="2026-11-04T21:54:05+08:00">2026-11-04</time>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <h1 id="【UR-34】摄神取念"><a href="#【UR-34】摄神取念" class="headerlink" title="【UR #34】摄神取念"></a><a target="_blank" rel="noopener" href="https://uoj.ac/problem/1085">【UR #34】摄神取念</a></h1><p>这个题目要求 $2n$ 次操作。<br>发现可以看作树上的遍历，一次进入，一次回溯。<br>假设根为 $1$，然后让 $1$ 和所有前缀最大值连边。假设前缀最大值为 $p_1,p_2,\dots$<br>那么我们在 $[p_1,p_2),[p_2,p_3),\dots$ 这样的每一段在递归去做，接下来就是找到以一个 $g(u,i)&#x3D;0$ 的位置 $i$ 那么它一定就是前缀最大&#x2F;小值。<br>具体的，我们如果把根的深度看作 $0$，那么深度为奇数的时候为最大值，否则为最小值。</p>
+<p>我们可以用类似笛卡尔树维护右链的方式去找到这个树。<br>由于 $1\rightarrow n$ 就是一个合法的 dfs 顺序。<br>所以考虑从 $1\rightarrow n$ 扫描，发现如果当前点 $u$ 的父亲为 $p$，那么对于 $\forall x\in (p,u)$ 都有 $g(x,u)&#x3D;0$ 并且对于所有 $p$ 的祖先都有 $g(\text{祖先},u)&#x3D;1$ 而且 $g(p,u)&#x3D;0$ 那么表现在当前维护的右边链上就是一段到根链 $g$ 值为 $1$，一段后缀的值为 $0$，所以我们用栈来维护，找到 $0&#x2F;1$ 交界的位置就可以找出树结构。</p>
+<p>那么就做完了。</p>
+<h1 id="魔术戏法"><a href="#魔术戏法" class="headerlink" title="魔术戏法"></a><a target="_blank" rel="noopener" href="https://qoj.ac/problem/13651/statement/zh_cn">魔术戏法</a></h1><p>记录一个重要结论：长度为 $n$ 排列，最长上升子序列长度为 $p$，最长下降子序列长度为 $p$。<br>那么：<br>$$<br>p\times q \geq n<br>$$</p>
+<p>因为 $p$ 可以看作反链个数，$q$ 一定不小于反链中最长的一条，$n$ 是所有点的个数，那么 $p\times q\geq n$ 显然。</p>
+<h1 id="P10214-CTS2024-投票游戏"><a href="#P10214-CTS2024-投票游戏" class="headerlink" title="P10214 [CTS2024] 投票游戏"></a><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P10214">P10214 [CTS2024] 投票游戏</a></h1><p>这个题目代码太难写了。\]<br>口胡一下做法。</p>
+<p>首先考虑定义一个 $f_x$ 表示当 $x$ 被删除的时候，它的投票数是多少。<br>我们发现，随着之间进程，每次被删除的点的 $f$ 值肯定越来越小。<br>所以，查询的时候我们只需要比较两个节点 $f_x,f_y$ 的大小就好。</p>
+<p>我们考虑使用动态 dp 来快速维护这个结构。</p>
+<p>发现我们在固定所有轻儿子的情况下，我们只需要处理当前点 $u$ 的重儿子 $son_u$ 存在&#x2F;不存在两种情况下 $u$ 对 $f_u$ 来说存在&#x2F;不存在，这样就可以快速进行转移。我们查询的时候，直接依赖重链上的叶子，然后在线段树上查询 $leaf\rightarrow u$ 的所有转移矩阵合并就好。</p>
+<p>然后对于轻边修改的时候就顺便在线段树上进行对应的修改，具体修改，需要在每一个维护平衡树，然后在平衡树上维护所有轻儿子的值。然后二分出新的重儿子存在&#x2F;不存在时候的影响就好。</p>
+<h1 id="CF1687E-Become-Big-For-Me"><a href="#CF1687E-Become-Big-For-Me" class="headerlink" title="CF1687E Become Big For Me"></a><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/CF1687E">CF1687E Become Big For Me</a></h1><p>不错的题目。</p>
+<p>我们最后要求 $\gcd \limits_{i \neq j} {a_i \times a_j}$。</p>
+<p>发现是 gcd 的形式，所以考虑 lcm 转 gcd 可以使用 Min-Max 容斥。需要 $2^n -1$ 次操作。</p>
+<p>这里，我们不要考虑 gcd 这么抽象的东西。把每一种质因数单独考虑，那么 gcd 就是对这些数字上关于这个质因子质数求 $\min$。</p>
+<p>考虑我们要求的答案，如何用序列中的 gcd 表示出来。<br>结论：原问题的答案是 $(\gcd_{i} a_i)^2 \prod_{i} \frac{\gcd_{j \neq i} a_j}{\gcd_{j} a_j}$（对于每个质因数考虑一下就可以发现其正确性）</p>
+<p>考虑后面这个乘积的式子，最多只有 $9$ 次不为 $1$。所以我们直接对于所有不为 $1$ 的暴力就好。每次一个序列的 gcd 只要满足每个质因子指数的最小值都被选取过就好，这样最多也之需要 $9$ 个数字。</p>
+<p>首先，考虑如何计算一个集合的 $\gcd$。利用 Min-Max 容斥，可以将其转化为若干个 $\operatorname{lcm}$ 的交替组合，但直接计算需要 $2^{|S|}-1$ 次操作，因此需要进一步压缩。</p>
+<p>设 $g&#x3D;\gcd_i a_i$，$g_i&#x3D;\gcd_{j\ne i}a_j$。考虑每个质因子的指数，设其在序列中的指数从小到大为 $e_1,e_2,\ldots,e_n$，那么</p>
+<p>$<br>v_p\left(\gcd_{i\ne j}(a_i a_j)\right)&#x3D;e_1+e_2.<br>$</p>
+<p>另一方面，$g^2\prod_i\dfrac{g_i}{g}$ 中该质因子的指数也恰好为 $e_1+e_2$（只有唯一取得最小值的位置对应的因子可能不为 $1$）。</p>
+<p>因此得到：</p>
+<p>$<br>\boxed{<br>\gcd_{i\ne j}(a_i a_j)<br>&#x3D;g^2\prod_i\frac{g_i}{g}<br>}<br>$</p>
+<p>接下来考虑如何高效计算。</p>
+<p><strong>1. 只需要计算少数几个 $g_i$。</strong></p>
+<p>注意到 $g_i&#x2F;g\ne 1$，当且仅当存在某个质因子，其在 $a_i$ 中的指数是唯一最小值。每种质因子至多对应一个这样的位置。结合题目给出的数值范围，可以证明这样的 $i$ 至多只有 $8$ 个，因此只需要暴力计算这些位置对应的 $g_i$。</p>
+<p><strong>2. 如何快速计算一个集合的 $\gcd$？</strong></p>
+<p>考虑一个集合 $S$，随便选取其中一个数 $x$。对于 $x$ 的每一种不同质因子 $p$，再从 $S$ 中选取一个 $p$ 的指数最小的数。</p>
+<p>这些数与 $x$ 一起就足以确定整个集合的 $\gcd$：因为 $x$ 已经排除了不属于它的质因子，而对于 $x$ 中的每种质因子，我们又保证取到了整个集合中的最小指数。</p>
+<p>由于每个数至多有 $8$ 种不同质因子，因此最多只需要 $9$ 个数，就能表示任意集合的 $\gcd$。再结合 Min-Max 容斥，每次计算最多只需要 $2^9-1$ 次操作。</p>
+<p>这样就将原本指数级的计算规模压缩到了常数。</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
 
     
 
@@ -1065,262 +1232,6 @@
 </ul>
 <p>判断最大流是否等于 $n$，就说明可以把 $B$ 移动到相对位置正确；否则无解。</p>
 <figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> ll long long</span></span><br><span class="line"></span><br><span class="line"><span class="type">const</span> <span class="type">int</span> N = <span class="number">30005</span>;</span><br><span class="line"><span class="type">const</span> <span class="type">int</span> INF = <span class="number">0x3f3f3f3f</span>;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> S, T, ans;</span><br><span class="line"><span class="keyword">struct</span> <span class="title class_">Edge</span> &#123;</span><br><span class="line">    <span class="type">int</span> v, cap, cost;</span><br><span class="line">    <span class="type">int</span> rev;</span><br><span class="line">&#125;;</span><br><span class="line"><span class="type">int</span> iter[N];</span><br><span class="line">vector&lt;Edge&gt; e[N];</span><br><span class="line"><span class="type">int</span> dis[N];</span><br><span class="line"><span class="type">bool</span> vis[N];</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">add</span><span class="params">(<span class="type">int</span> x, <span class="type">int</span> y, <span class="type">int</span> z, <span class="type">int</span> c)</span> </span>&#123;</span><br><span class="line">    e[x].<span class="built_in">push_back</span>(&#123;y, z, c, (<span class="type">int</span>)e[y].<span class="built_in">size</span>()&#125;);</span><br><span class="line">    e[y].<span class="built_in">push_back</span>(&#123;x, <span class="number">0</span>, -c, (<span class="type">int</span>)e[x].<span class="built_in">size</span>() - <span class="number">1</span>&#125;);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">bool</span> <span class="title">spfa</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    queue&lt;<span class="type">int</span>&gt; q;</span><br><span class="line">    <span class="built_in">memset</span>(dis, <span class="number">0x3f</span>, <span class="built_in">sizeof</span>(dis));</span><br><span class="line">    <span class="built_in">memset</span>(vis, <span class="number">0</span>, <span class="built_in">sizeof</span>(vis));</span><br><span class="line"></span><br><span class="line">    q.<span class="built_in">push</span>(S);</span><br><span class="line">    dis[S] = <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">while</span> (!q.<span class="built_in">empty</span>()) &#123;</span><br><span class="line">        <span class="type">int</span> u = q.<span class="built_in">front</span>();</span><br><span class="line">        q.<span class="built_in">pop</span>();</span><br><span class="line">        vis[u] = <span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; e[u].<span class="built_in">size</span>(); i++) &#123;</span><br><span class="line">            Edge &amp;now = e[u][i];</span><br><span class="line">            <span class="type">int</span> v = now.v;</span><br><span class="line">            <span class="keyword">if</span> (now.cap &amp;&amp; dis[v] &gt; dis[u] + now.cost) &#123;</span><br><span class="line">                dis[v] = dis[u] + now.cost;</span><br><span class="line">                <span class="keyword">if</span> (!vis[v]) &#123;</span><br><span class="line">                    vis[v] = <span class="number">1</span>;</span><br><span class="line">                    q.<span class="built_in">push</span>(v);</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> dis[T] != <span class="number">0x3f3f3f3f</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">dfs</span><span class="params">(<span class="type">int</span> u, <span class="type">int</span> flow)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">if</span> (u == T || !flow) <span class="keyword">return</span> flow;</span><br><span class="line">    </span><br><span class="line">    <span class="type">int</span> res = <span class="number">0</span>;</span><br><span class="line">    vis[u] = <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> &amp;i = iter[u]; i &lt; e[u].<span class="built_in">size</span>(); i++) &#123;</span><br><span class="line">        Edge &amp;now = e[u][i];</span><br><span class="line">        <span class="type">int</span> v = now.v;</span><br><span class="line">        <span class="type">int</span> d;</span><br><span class="line">        <span class="keyword">if</span> (!vis[v] &amp;&amp; dis[v] == dis[u] + now.cost &amp;&amp; (d = <span class="built_in">dfs</span>(v, <span class="built_in">min</span>(flow - res, now.cap)))) &#123;</span><br><span class="line">            now.cap -= d;</span><br><span class="line">            e[v][now.rev].cap += d;</span><br><span class="line">            res += d;</span><br><span class="line">            ans += d * now.cost;</span><br><span class="line">            <span class="keyword">if</span> (res == flow) <span class="keyword">return</span> res;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    vis[u] = <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">return</span> res;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">mcmf</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    <span class="type">int</span> maxflow = <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">while</span> (<span class="built_in">spfa</span>()) &#123;</span><br><span class="line">        <span class="built_in">memset</span>(iter, <span class="number">0</span>, <span class="built_in">sizeof</span>(iter));</span><br><span class="line">        maxflow += <span class="built_in">dfs</span>(S, <span class="number">0x3f3f3f3f</span>);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> maxflow;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> n;</span><br><span class="line"><span class="type">int</span> a[N], b[N], c[N], d[N];</span><br><span class="line">string s, t;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">inline</span> <span class="type">int</span> <span class="title">I</span><span class="params">(<span class="type">const</span> pair&lt;<span class="type">int</span>, <span class="type">int</span>&gt; &amp;v)</span> </span>&#123; <span class="keyword">return</span> v.first * (n + <span class="number">1</span>) + v.second + <span class="number">1</span>; &#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    ios::<span class="built_in">sync_with_stdio</span>(<span class="number">0</span>);</span><br><span class="line">    cin.<span class="built_in">tie</span>(<span class="number">0</span>);</span><br><span class="line"></span><br><span class="line">    cin &gt;&gt; n &gt;&gt; s &gt;&gt; t;</span><br><span class="line">    s = <span class="string">&quot; &quot;</span> + s;</span><br><span class="line">    t = <span class="string">&quot; &quot;</span> + t;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i &lt;= <span class="number">3</span> * n; i++) &#123;</span><br><span class="line">        a[i] = a[i - <span class="number">1</span>] + (s[i] == <span class="string">&#x27;C&#x27;</span>);</span><br><span class="line">        c[i] = c[i - <span class="number">1</span>] + (t[i] == <span class="string">&#x27;C&#x27;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">3</span> * n; i &gt;= <span class="number">1</span>; i--) &#123;</span><br><span class="line">        b[i] = b[i + <span class="number">1</span>] + (s[i] == <span class="string">&#x27;A&#x27;</span>);</span><br><span class="line">        d[i] = d[i + <span class="number">1</span>] + (t[i] == <span class="string">&#x27;A&#x27;</span>);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    vector&lt;pair&lt;<span class="type">int</span>, <span class="type">int</span>&gt; &gt; X, Y;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i &lt;= <span class="number">3</span> * n; i++) &#123;</span><br><span class="line">        <span class="keyword">if</span> (s[i] == <span class="string">&#x27;B&#x27;</span>) X.<span class="built_in">emplace_back</span>(a[i], b[i]);</span><br><span class="line">        <span class="keyword">if</span> (t[i] == <span class="string">&#x27;B&#x27;</span>) Y.<span class="built_in">emplace_back</span>(c[i], d[i]);</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    S = <span class="number">0</span>, T = <span class="number">2</span> * (n + <span class="number">1</span>) * (n + <span class="number">1</span>) + <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; X.<span class="built_in">size</span>(); i++) &#123;</span><br><span class="line">        <span class="built_in">add</span>(S, <span class="built_in">I</span>(X[i]), <span class="number">1</span>, <span class="number">0</span>);</span><br><span class="line">        <span class="built_in">add</span>(<span class="built_in">I</span>(Y[i]), T, <span class="number">1</span>, <span class="number">0</span>);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="type">int</span> idx = (n + <span class="number">1</span>) * (n + <span class="number">1</span>);</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>, j = <span class="number">0</span>; i &lt;= <span class="number">3</span> * n; i++) &#123;</span><br><span class="line">        <span class="keyword">if</span> (s[i] != <span class="string">&#x27;A&#x27;</span>) <span class="keyword">continue</span>;</span><br><span class="line">        <span class="keyword">for</span> (++j; t[j] != <span class="string">&#x27;A&#x27;</span>; j++);</span><br><span class="line">        <span class="keyword">if</span> (a[i] &gt; c[j]) &#123;</span><br><span class="line">            <span class="type">int</span> k = i, T = a[i] - c[j];</span><br><span class="line">            ans += T;</span><br><span class="line">            <span class="keyword">while</span> (T--) &#123;</span><br><span class="line">                <span class="keyword">for</span> (--k; s[k] != <span class="string">&#x27;C&#x27;</span>; k--);</span><br><span class="line">                ++idx;</span><br><span class="line">                <span class="built_in">add</span>(<span class="built_in">I</span>(&#123;a[k], b[i]&#125;), idx, <span class="number">1</span>, <span class="number">0</span>);</span><br><span class="line">                <span class="built_in">add</span>(<span class="built_in">I</span>(&#123;a[k], b[i] - <span class="number">1</span>&#125;), idx, <span class="number">1</span>, <span class="number">0</span>);</span><br><span class="line">                <span class="built_in">add</span>(<span class="built_in">I</span>(&#123;a[k] - <span class="number">1</span>, b[i]&#125;), idx, <span class="number">1</span>, <span class="number">0</span>);</span><br><span class="line">                <span class="built_in">add</span>(idx, <span class="built_in">I</span>(&#123;a[k] - <span class="number">1</span>, b[i] - <span class="number">1</span>&#125;), <span class="number">1</span>, <span class="number">0</span>);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125; <span class="keyword">else</span> <span class="keyword">if</span> (a[i] &lt; c[j]) &#123;</span><br><span class="line">            cout &lt;&lt; <span class="string">&quot;-1&quot;</span>;</span><br><span class="line">            <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt;= n; i++) &#123;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> j = <span class="number">0</span>; j &lt;= n; j++) &#123;</span><br><span class="line">            <span class="keyword">if</span> (i) <span class="built_in">add</span>(<span class="built_in">I</span>(&#123;i, j&#125;), <span class="built_in">I</span>(&#123;i - <span class="number">1</span>, j&#125;), INF, <span class="number">1</span>);</span><br><span class="line">            <span class="keyword">if</span> (j) <span class="built_in">add</span>(<span class="built_in">I</span>(&#123;i, j&#125;), <span class="built_in">I</span>(&#123;i, j - <span class="number">1</span>&#125;), INF, <span class="number">1</span>);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="type">int</span> flow = <span class="built_in">mcmf</span>();</span><br><span class="line">    <span class="keyword">if</span> (flow != n) cout &lt;&lt; <span class="string">&quot;-1&quot;</span>;</span><br><span class="line">    <span class="keyword">else</span> cout &lt;&lt; ans;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://wdwsy.github.io/2026/09/27/%E8%B5%8C%E5%BE%92%E9%97%AE%E9%A2%98%E5%88%BB%E7%94%BB%E9%9A%8F%E6%9C%BA%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%B8%AD%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%87%BA%E7%8E%B0%E6%8C%87%E5%AE%9A%E4%B8%B2%E7%9A%84%E6%9C%9F%E6%9C%9B%E9%95%BF%E5%BA%A6/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.png">
-      <meta itemprop="name" content="wdwsy">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="wdwsy's Blog">
-      <meta itemprop="description" content="算法竞赛、C++、OI 技术分享">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | wdwsy's Blog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/09/27/%E8%B5%8C%E5%BE%92%E9%97%AE%E9%A2%98%E5%88%BB%E7%94%BB%E9%9A%8F%E6%9C%BA%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%B8%AD%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%87%BA%E7%8E%B0%E6%8C%87%E5%AE%9A%E4%B8%B2%E7%9A%84%E6%9C%9F%E6%9C%9B%E9%95%BF%E5%BA%A6/" class="post-title-link" itemprop="url">赌徒问题刻画随机字符串中第一次出现指定串的期望长度</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-      
-
-      <time title="Created: 2026-09-27 22:29:06 / Modified: 22:29:46" itemprop="dateCreated datePublished" datetime="2026-09-27T22:29:06+08:00">2026-09-27</time>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <h1 id="P4548-CTSC2006-歌唱王国-题解总结"><a href="#P4548-CTSC2006-歌唱王国-题解总结" class="headerlink" title="P4548 [CTSC2006] 歌唱王国 题解总结"></a>P4548 [CTSC2006] 歌唱王国 题解总结</h1><h2 id="核心结论"><a href="#核心结论" class="headerlink" title="核心结论"></a>核心结论</h2><p>在 $n$ 个字符均匀随机的序列中，模式 $A$ 首次出现的期望时间为：</p>
-<p>$$<br>\boxed{\mathbb E[T]&#x3D;\sum_{c\in B(A)} n^c}<br>$$</p>
-<p>其中 $B(A)$ 是 $A$ 的所有 border 长度，包括全长。</p>
-<hr>
-<h2 id="1-怎么想到的：公平赌博-鞅"><a href="#1-怎么想到的：公平赌博-鞅" class="headerlink" title="1. 怎么想到的：公平赌博 &#x2F; 鞅"></a>1. 怎么想到的：公平赌博 &#x2F; 鞅</h2><p>这个“赌徒法”可以这样记：</p>
-<ul>
-<li>每单位时间，赌场旁边来一个新赌徒，带 $1$ 铜币。</li>
-<li>他押下一秒会唱出模式第一个字符 $a_1$。</li>
-<li>猜对了，资金变成 $n$ 倍；继续全押 $a_2$。</li>
-<li>再猜对，继续全押 $a_3$，资金继续乘 $n$。</li>
-<li>猜错就空手离场。</li>
-</ul>
-<p>单次下注：成功概率 $1&#x2F;n$，赔率 $n$，期望收益为 $0$，所以是公平赌博。</p>
-<p>赌场每单位时间收到一个新赌徒的 $1$ 铜币，所以到停止时刻 $T$，总投入是 $T$。</p>
-<p>关门时，哪些赌徒还活着并且手里有钱？</p>
-<p>只有那些“从进入时刻到关门时刻”唱出的串，恰好等于模式前缀，并且这段又恰好是模式后缀的赌徒。<br>也就是说，这段长度 $c$ 必须满足：</p>
-<p>$$<br>A[1..c]&#x3D;A[L-c+1..L],<br>$$</p>
-<p>即 $c$ 是 border。</p>
-<p>这个赌徒连续押中 $c$ 次，资金变成：</p>
-<p>$$<br>n^c.<br>$$</p>
-<p>所以赌场总支出是：</p>
-<p>$$<br>\sum_{c\in B(A)} n^c.<br>$$</p>
-<p>公平赌博意味着期望总投入 &#x3D; 期望总支出：</p>
-<p>$$<br>\mathbb E[T]&#x3D;\sum_{c\in B(A)} n^c.<br>$$</p>
-<p>这就是这个题的全部直觉。</p>
-<p>记忆口诀：</p>
-<blockquote>
-<p><strong>每时刻一个赌徒，押中翻 $n$ 倍；关门时前缀&#x3D;后缀的活着；活着的奖金是 $n^{\text{border长度}}$；公平所以期望时间等于总奖金。</strong></p>
-</blockquote>
-<hr>
-<h2 id="2-必须记住的定理-公式"><a href="#2-必须记住的定理-公式" class="headerlink" title="2. 必须记住的定理 &#x2F; 公式"></a>2. 必须记住的定理 &#x2F; 公式</h2><h3 id="核心定理"><a href="#核心定理" class="headerlink" title="核心定理"></a>核心定理</h3><p>在 $n$ 个字符均匀随机的序列中，模式 $A$ 首次出现的期望时间为：</p>
-<p>$$<br>\boxed{\mathbb E[T]&#x3D;\sum_{c\in B(A)} n^c}<br>$$</p>
-<p>其中 $B(A)$ 是 $A$ 的所有 border 长度，包括全长。</p>
-<hr>
-<h2 id="3-几个有用的推论"><a href="#3-几个有用的推论" class="headerlink" title="3. 几个有用的推论"></a>3. 几个有用的推论</h2><ol>
-<li><strong>如果模式没有自重叠</strong>，除了全长没有其他 border：</li>
-</ol>
-<p>$$<br>\mathbb E[T]&#x3D;n^L.<br>$$</p>
-<ol start="2">
-<li><strong>如果模式是全同串</strong> $a^L$，所有长度 $1,2,\dots,L$ 都是 border：</li>
-</ol>
-<p>$$<br>\mathbb E[T]&#x3D;n+n^2+\cdots+n^L.<br>$$</p>
-<ol start="3">
-<li><p><strong>border 越多，期望越大</strong>。因为每次重叠都会让某些赌徒在关门时还活着，赌场要赔付更多，所以平均等待时间更长。</p>
-</li>
-<li><p>border 长度 $c$ 对应周期 $L-c$。所以也可以理解为：模式自重叠越强，首次出现越慢。</p>
-</li>
-</ol>
-<hr>
-<h2 id="6-最容易忘的点"><a href="#6-最容易忘的点" class="headerlink" title="6. 最容易忘的点"></a>6. 最容易忘的点</h2><ol>
-<li><strong>包括全长 border。</strong></li>
-<li><strong>不包括空 border $0$。</strong></li>
-</ol>
-<hr>
-<h2 id="7-最终记忆卡片"><a href="#7-最终记忆卡片" class="headerlink" title="7. 最终记忆卡片"></a>7. 最终记忆卡片</h2><blockquote>
-<p>均匀 $n$ 字母表，模式 $A$ 首次出现期望：</p>
-<p>$$<br>\mathbb E[T]&#x3D;\sum_{c\in B(A)} n^c.<br>$$</p>
-<p>$B(A)$ 是所有 border 长度，包括全长。<br>border 用 KMP fail 链求。<br>赌徒故事：每时刻来一个人，押中翻 $n$ 倍；关门时只有前缀&#x3D;后缀的赌徒活着，奖金 $n^c$；公平所以期望时间等于总奖金。z</p>
-</blockquote>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://wdwsy.github.io/2026/09/21/AtCoder-Regular-Contest-230/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.png">
-      <meta itemprop="name" content="wdwsy">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="wdwsy's Blog">
-      <meta itemprop="description" content="算法竞赛、C++、OI 技术分享">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | wdwsy's Blog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/09/21/AtCoder-Regular-Contest-230/" class="post-title-link" itemprop="url">AtCoder Regular Contest++ 230</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2026-09-21 22:16:46" itemprop="dateCreated datePublished" datetime="2026-09-21T22:16:46+08:00">2026-09-21</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">Edited on</span>
-      <time title="Modified: 2026-11-07 21:22:47" itemprop="dateModified" datetime="2026-11-07T21:22:47+08:00">2026-11-07</time>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <h1 id="B-Chmax-and-Chmin"><a href="#B-Chmax-and-Chmin" class="headerlink" title="B - Chmax and Chmin"></a><a target="_blank" rel="noopener" href="https://atcoder.jp/contests/arc230/tasks/arc230_b">B - Chmax and Chmin</a></h1><p>考虑把操作到着做。也就是考虑 <span class="math-inline">\(b\rightarrow a\)</span>。</p>
-<p>发现无论是 <span class="math-inline">\(\operatorname{chmax},\operatorname{chmin}\)</span>（其他题目中可能是赋值操作）。<br>都可以到着做。</p>
-<p>可以发现如果一个变量被成功 <span class="math-inline">\(\operatorname{chmax},\)</span> 之后我们知道它会变成 <span class="math-inline">\(x_i\)</span>，但是在它被 <span class="math-inline">\(\operatorname{chmax}\)</span> 之前只要满足 <span class="math-inline">\(\leq x_i\)</span> 即可。</p>
-<p>所以我们可以这样描述 <span class="math-inline">\(\operatorname{chmax}\)</span> 的逆操作：<br>回忆 <code>chmax l r</code>，其中</p>
-<div class="math-display">\[x :&#x3D; X_{r-l+1},\]</div>
-<p>对每个 <span class="math-inline">\(i \in [l,r]\)</span> 执行</p>
-<div class="math-display">\[A_i \leftarrow \max(A_i, x).\]</div>
-<p>它的逆操作可以刻画如下。</p>
-<p><strong>适用条件</strong>：对每个 <span class="math-inline">\(i \in [l,r]\)</span>，都有</p>
-<div class="math-display">\[x \le R_i.\]</div>
-<p><strong>应用后对当前状态条件的改变</strong>：独立地对每个 <span class="math-inline">\(i \in [l,r]\)</span>，如果</p>
-<div class="math-display">\[L_i \le x\]</div>
-<p>成立，则令</p>
-<div class="math-display">\[L_i \leftarrow -\infty.\]</div>
-<p><span class="math-inline">\(\operatorname{chmin}\)</span> 的逆操作同理。</p>
-<p>我们可以发现，只要一个位置被操作两次就会变成 <span class="math-inline">\(-\infty \sim \infty.\)</span><br>所以最多操作 <span class="math-inline">\(2n\)</span> 次。</p>
-<p>这样每次暴力 <span class="math-inline">\(\operatorname{check}\)</span>，时间复杂度 <span class="math-inline">\(O(n^3)\)</span>。</p>
-<h1 id="D-Min-Max-Matrix"><a href="#D-Min-Max-Matrix" class="headerlink" title="D - Min Max Matrix"></a><a target="_blank" rel="noopener" href="https://atcoder.jp/contests/arc230/tasks/arc230_d">D - Min Max Matrix</a></h1><h2 id="题目"><a href="#题目" class="headerlink" title="题目"></a>题目</h2><h2 id="做法"><a href="#做法" class="headerlink" title="做法"></a>做法</h2><p>神秘组合数题目，是我的大脑旋转。</p>
-<p>首先能发现，一定有一个<strong>中心</strong>，大概长这样：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">..........&gt;t......</span><br><span class="line">..........&gt;t......</span><br><span class="line">&lt;t&lt;t&lt;t&lt;t&lt;t=t&lt;t&lt;t&lt;t</span><br><span class="line">..........&gt;t......</span><br><span class="line">..........&gt;t......</span><br><span class="line">..........&gt;t......</span><br></pre></td></tr></table></figure>
-
-<p>只要存在这样的中心，那么这个矩阵就是合法的。</p>
-<p>直接计算显然会计算重复，所以我们考虑容斥。<br>但是这里我们不能按照 <span class="math-inline">\(&#x3D;t\)</span> 的位置的个数进行容斥。<br>进一步观察这个题目的性质，不难发现，如果 <span class="math-inline">\((x_1,y_1),(x_2,y_2)\)</span> 都是中心，那么 <span class="math-inline">\((x_2,y_1),(x_1,y_2)\)</span> 都一定是中心。</p>
-<p>我们就考虑直接行列容斥，假设选择了 <span class="math-inline">\(h\)</span> 行，<span class="math-inline">\(w\)</span> 列，那么容斥系数就是 <span class="math-inline">\((-1)^{h+w}\)</span>。</p>
-<p>最后一个难点就是用二项式定理降低复杂度，推式子就看 deepseek 吧，式子太难打了。</p>
-<h2 id="关于容斥系数的证明："><a href="#关于容斥系数的证明：" class="headerlink" title="关于容斥系数的证明："></a>关于容斥系数的证明：</h2><p>假设不同 <span class="math-inline">\(i\)</span> 和 <span class="math-inline">\(j\)</span> 值的个数分别为 <span class="math-inline">\(h,w\ge 1\)</span>。那么容斥系数的和可以表示为</p>
-<div class="math-display">\[\sum_{a&#x3D;0}^{h}\sum_{b&#x3D;0}^{w}(-1)^a(-1)^b\binom{h}{a}\binom{w}{b}
-\sum_{k&#x3D;0}^{(h-a)(w-b)}\binom{(h-a)(w-b)}{k}(-1)^k\]</div>
-<h2 id="推式子"><a href="#推式子" class="headerlink" title="推式子"></a>推式子</h2><div class="math-display">\[\sum_{h&#x3D;1}^{H}\sum_{w&#x3D;1}^{W}\sum_{m&#x3D;1}^{M}
-\binom{H}{h}\binom{W}{w}(-1)^{h+w}
-m^{h(W-w)}(M+1-m)^{(H-h)w}M^{(H-h)(W-w)}\]</div>
-<div class="math-display">\[f(m)&#x3D;\sum_{h&#x3D;1}^{H}\sum_{w&#x3D;1}^{W}
-\binom{H}{h}\binom{W}{w}(-1)^{h+w}
-m^{h(W-w)}(M+1-m)^{(H-h)w}M^{(H-h)(W-w)}\]</div>
-<p>利用二项式定理，我们可以将其改写为</p>
-<div class="math-display">\[\begin{aligned}
-f(m)
-&amp;&#x3D;\sum_{h&#x3D;1}^{H}\binom{H}{h}(-1)^h
-\sum_{w&#x3D;1}^{W}\binom{W}{w}
-\left(-(M+1-m)^{H-h}\right)^w
-\left(m^h M^{H-h}\right)^{W-w}\\
-&amp;&#x3D;\sum_{h&#x3D;1}^{H}\binom{H}{h}(-1)^h
-\left[
-\left(-(M+1-m)^{H-h}+m^h M^{H-h}\right)^W
--\left(m^h M^{H-h}\right)^W
-\right]
-\end{aligned}\]</div>
-<p>因此，对于给定的 <span class="math-inline">\(m\)</span>，我们可以在例如 <span class="math-inline">\(O(H\log(HW))\)</span> 时间内计算 <span class="math-inline">\(f(m)\)</span>。</p>
-<p>答案是</p>
-<div class="math-display">\[F(M)&#x3D;\sum_{m&#x3D;1}^{M}f(m),\]</div>
-<p>我们将其视为 <span class="math-inline">\(M\)</span> 的多项式。一旦我们有了 <span class="math-inline">\(F(0),F(1),\dots,F(HW)\)</span>，就可以使用拉格朗日插值计算 <span class="math-inline">\(F(M)\)</span>。计算这些值最终归结为计算 <span class="math-inline">\(f(1),f(2),\dots,f(HW)\)</span>。（注意，如果 <span class="math-inline">\(f\)</span> 依赖于这里的 <span class="math-inline">\(M\)</span>，这个论证就不成立了。）在预先计算好合适的阶乘表之后，拉格朗日插值本身可以在与多项式次数成线性关系的时间内完成。</p>
-<p>这样得到的算法运行时间为例如</p>
-<div class="math-display">\[O(H^2W\log(HW)).\]</div>
-
       
     </div>
 

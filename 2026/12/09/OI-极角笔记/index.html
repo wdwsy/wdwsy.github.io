@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"wdwsy.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12,"width":240},"hljswrap":true,"codeblock":{"theme":{"light":"github-dark","dark":"github-dark-dimmed"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":true,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="极角描述一个向量的方向。遇到「绕某点的顺序」「哪些点能放进同一个半圆」「原点是否被几个点围住」时，可以先固定中心，把点改写成向量，再考虑极角。 1. 极角、斜率和叉积以 \(O\) 为中心，点 \(P\) 对应向量 \(P-O\)。从 \(x\) 轴正方向逆时针转到这个向量，转过的角度就是极角，通常取在 \([0^\circ,360^\circ)\)。零向量没有方向，在题目中要单独判断。 斜率 \">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OI 极角笔记">
+<meta property="og:url" content="https://wdwsy.github.io/2026/12/09/OI-%E6%9E%81%E8%A7%92%E7%AC%94%E8%AE%B0/index.html">
+<meta property="og:site_name" content="wdwsy&#39;s Blog">
+<meta property="og:description" content="极角描述一个向量的方向。遇到「绕某点的顺序」「哪些点能放进同一个半圆」「原点是否被几个点围住」时，可以先固定中心，把点改写成向量，再考虑极角。 1. 极角、斜率和叉积以 \(O\) 为中心，点 \(P\) 对应向量 \(P-O\)。从 \(x\) 轴正方向逆时针转到这个向量，转过的角度就是极角，通常取在 \([0^\circ,360^\circ)\)。零向量没有方向，在题目中要单独判断。 斜率 \">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-09T14:17:48.000Z">
+<meta property="article:modified_time" content="2026-12-10T14:48:04.000Z">
+<meta property="article:author" content="wdwsy">
+<meta property="article:tag" content="数学">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://wdwsy.github.io/2026/12/09/OI-%E6%9E%81%E8%A7%92%E7%AC%94%E8%AE%B0/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://wdwsy.github.io/2026/12/09/OI-%E6%9E%81%E8%A7%92%E7%AC%94%E8%AE%B0/","path":"2026/12/09/OI-极角笔记/","title":"OI 极角笔记"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>OI 极角笔记 | wdwsy's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">wdwsy's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">算法的世界</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Searching..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E6%9E%81%E8%A7%92%E3%80%81%E6%96%9C%E7%8E%87%E5%92%8C%E5%8F%89%E7%A7%AF"><span class="nav-number">1.</span> <span class="nav-text">1. 极角、斜率和叉积</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E6%9E%81%E8%A7%92%E6%8E%92%E5%BA%8F%E6%A8%A1%E6%9D%BF"><span class="nav-number">2.</span> <span class="nav-text">2. 极角排序模板</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E5%8D%8A%E5%9C%86%E5%8F%8C%E6%8C%87%E9%92%88"><span class="nav-number">3.</span> <span class="nav-text">3. 半圆双指针</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E5%9C%A8%E9%A2%98%E7%9B%AE%E9%87%8C%E6%80%8E%E4%B9%88%E8%AE%A4%E5%87%BA%E8%BF%99%E4%B8%AA%E6%A8%A1%E5%9E%8B"><span class="nav-number">4.</span> <span class="nav-text">4. 在题目里怎么认出这个模型</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="wdwsy"
+      src="/images/avatar.png">
+  <p class="site-author-name" itemprop="name">wdwsy</p>
+  <div class="site-description" itemprop="description">算法竞赛、C++、OI 技术分享</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">60</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">1</span>
+        <span class="site-state-item-name">categories</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">26</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/wdwsy" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;wdwsy" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://wdwsy.github.io/2026/12/09/OI-%E6%9E%81%E8%A7%92%E7%AC%94%E8%AE%B0/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.png">
+      <meta itemprop="name" content="wdwsy">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="wdwsy's Blog">
+      <meta itemprop="description" content="算法竞赛、C++、OI 技术分享">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="OI 极角笔记 | wdwsy's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          OI 极角笔记
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2026-12-09 22:17:48" itemprop="dateCreated datePublished" datetime="2026-12-09T22:17:48+08:00">2026-12-09</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-10 22:48:04" itemprop="dateModified" datetime="2026-12-10T22:48:04+08:00">2026-12-10</time>
+    </span>
+
+  
+    <span class="post-meta-item" title="Views" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">Views: </span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>极角描述一个向量的<strong>方向</strong>。遇到「绕某点的顺序」「哪些点能放进同一个半圆」「原点是否被几个点围住」时，可以先固定中心，把点改写成向量，再考虑极角。</p>
+<h2 id="1-极角、斜率和叉积"><a href="#1-极角、斜率和叉积" class="headerlink" title="1. 极角、斜率和叉积"></a>1. 极角、斜率和叉积</h2><p>以 <span class="math-inline">\(O\)</span> 为中心，点 <span class="math-inline">\(P\)</span> 对应向量 <span class="math-inline">\(P-O\)</span>。从 <span class="math-inline">\(x\)</span> 轴正方向逆时针转到这个向量，转过的角度就是极角，通常取在 <span class="math-inline">\([0^\circ,360^\circ)\)</span>。零向量没有方向，在题目中要单独判断。</p>
+<p>斜率 <span class="math-inline">\(y&#x2F;x\)</span> 每隔 <span class="math-inline">\(180^\circ\)</span> 就会重复。比如 <span class="math-inline">\(45^\circ\)</span> 和 <span class="math-inline">\(225^\circ\)</span> 的斜率都为 <span class="math-inline">\(1\)</span>。奶牛题里你的写法正是<strong>用斜率记录折到同一半圈后的顺序，再用 <span class="math-inline">\(f\)</span> 记录原方向在哪一半圈</strong>。</p>
+<p>设 <span class="math-inline">\(\Delta\)</span> 为从 <span class="math-inline">\(a\)</span> 到 <span class="math-inline">\(b\)</span> 的逆时针角度差。叉积满足</p>
+<div class="math-display">\[a\times b&#x3D;a_xb_y-a_yb_x&#x3D;|a||b|\sin\Delta.\]</div>
+<table>
+<thead>
+<tr>
+<th>叉积</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="math-inline">\(a\times b&gt;0\)</span></td>
+<td>逆时针转过的角度在 <span class="math-inline">\((0^\circ,180^\circ)\)</span></td>
+</tr>
+<tr>
+<td><span class="math-inline">\(a\times b&lt;0\)</span></td>
+<td>逆时针转过的角度在 <span class="math-inline">\((180^\circ,360^\circ)\)</span></td>
+</tr>
+<tr>
+<td><span class="math-inline">\(a\times b&#x3D;0\)</span></td>
+<td>两个方向重合或相反，可用点积的正负区分</td>
+</tr>
+</tbody></table>
+<h2 id="2-极角排序模板"><a href="#2-极角排序模板" class="headerlink" title="2. 极角排序模板"></a>2. 极角排序模板</h2><p><strong>先分半圈，再用叉积比较。</strong> 同一个半圈内，两角之差的绝对值小于 <span class="math-inline">\(180^\circ\)</span>，因此叉积为正就等价于第一个向量的极角更小。这样得到的是严格弱序，同方向的向量在排序中并列。</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">struct</span> <span class="title class_">Vec</span> &#123;</span><br><span class="line">    <span class="type">long</span> <span class="type">long</span> x, y;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">half</span><span class="params">(<span class="type">const</span> Vec&amp; v)</span> </span>&#123;</span><br><span class="line">    <span class="comment">// 0 对应 [0°, 180°)，1 对应 [180°, 360°)</span></span><br><span class="line">    <span class="keyword">return</span> v.y &lt; <span class="number">0</span> || (v.y == <span class="number">0</span> &amp;&amp; v.x &lt; <span class="number">0</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function">__int128 <span class="title">cross</span><span class="params">(<span class="type">const</span> Vec&amp; a, <span class="type">const</span> Vec&amp; b)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">return</span> (__int128)a.x * b.y - (__int128)a.y * b.x;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">bool</span> <span class="title">polarLess</span><span class="params">(<span class="type">const</span> Vec&amp; a, <span class="type">const</span> Vec&amp; b)</span> </span>&#123;</span><br><span class="line">    <span class="type">int</span> ha = <span class="built_in">half</span>(a), hb = <span class="built_in">half</span>(b);</span><br><span class="line">    <span class="keyword">if</span> (ha != hb) <span class="keyword">return</span> ha &lt; hb;</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">cross</span>(a, b) &gt; <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>调用前处理零向量。排序后，<strong>同半圈且叉积为零</strong>的相邻向量可以合为一组。只用 <code>cross(a, b) &gt; 0</code> 对整圈排序会出现循环比较，这也正是奶牛的胜负关系无法直接传给 <code>std::sort</code> 的原因。</p>
+<h2 id="3-半圆双指针"><a href="#3-半圆双指针" class="headerlink" title="3. 半圆双指针"></a>3. 半圆双指针</h2><p>按极角排序并合并同向后，把射线数组复制一份接到末尾。这样从 <span class="math-inline">\(350^\circ\)</span> 开始的窗口也能继续扫到 <span class="math-inline">\(0^\circ\)</span> 后面的方向。</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// dir 是复制后的射线数组，g 是复制前的组数</span></span><br><span class="line"><span class="type">int</span> r = <span class="number">1</span>;</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> l = <span class="number">0</span>; l &lt; g; ++l) &#123;</span><br><span class="line">    r = <span class="built_in">max</span>(r, l + <span class="number">1</span>);</span><br><span class="line">    <span class="keyword">while</span> (r &lt; l + g &amp;&amp; <span class="built_in">cross</span>(dir[l], dir[r]) &gt;= <span class="number">0</span>) &#123;</span><br><span class="line">        ++r;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="comment">// [l + 1, r) 是从 dir[l] 逆时针转不超过 180° 的其他射线</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>r &lt; l + g</code> 把搜索限制在一圈内。由于同向已合并，这里叉积为零只会遇到 <span class="math-inline">\(180^\circ\)</span> 的反向射线。<strong>要包含半圈终点就用 <code>&gt;= 0</code>，要排除终点就用 <code>&gt; 0</code>。</strong> 起点向前移动时，半圈终点也向前移动，所以排序后的扫描是 <span class="math-inline">\(O(n)\)</span>。</p>
+<h2 id="4-在题目里怎么认出这个模型"><a href="#4-在题目里怎么认出这个模型" class="headerlink" title="4. 在题目里怎么认出这个模型"></a>4. 在题目里怎么认出这个模型</h2><table>
+<thead>
+<tr>
+<th>题目中的条件</th>
+<th>可以想到的做法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>统计绕固定点、夹角满足条件的点对</td>
+<td>极角排序，将角度限制变成一段连续窗口，再用双指针</td>
+</tr>
+<tr>
+<td>过固定点画一条直线，求某侧最多的点数或最大权值</td>
+<td>扫一个半圆窗口，用计数或前缀和维护窗口内的贡献。留意直线上的点归哪一侧</td>
+</tr>
+<tr>
+<td>统计包含固定点的三角形</td>
+<td>把固定点当原点。三角形严格包含原点，等价于三个方向无法装进同一个闭半圆</td>
+</tr>
+<tr>
+<td>用 Graham 扫描求凸包</td>
+<td>选一个极点，按绕它的极角排序，再用叉积判断相邻边的转向</td>
+</tr>
+</tbody></table>
+<p><strong>奶牛题可以记住「给坏方案找唯一代表」这一步。</strong> 先考虑三个方向互不相同的三元组。它们不成环，当且仅当圆周上的三个间隔里有一个至少为 <span class="math-inline">\(180^\circ\)</span>。这样的间隔至多一个，所以选它的<strong>终点</strong>作为代表，另外两个方向就都落进从该点出发的闭半圆窗口。这样直接减掉坏方案，每组恰好减一次。</p>
+<p>写题时可以顺着这条线想：<strong>先找中心，再看条件能不能变成角度区间，最后检查同向、反向和跨 <span class="math-inline">\(0^\circ\)</span> 三种边界。</strong></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E6%95%B0%E5%AD%A6/" rel="tag"># 数学</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/08/8-week-training-plan/" rel="prev" title="8-week-training-plan">
+                  <i class="fa fa-angle-left"></i> 8-week-training-plan
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class=""></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">wdwsy</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="Total Visitors">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="Total Views">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script defer src="/js/blog-code.js"></script>
+
+
+  <link rel="stylesheet" href="/css/blog-editor-entry.css">
+  <div id="blog-editor-entry" class="blog-editor-entry" data-origin="https://wdwsy-blog-editor.wdwsy-blog-editor.workers.dev" data-post="_posts/OI-极角笔记.md" hidden>
+    <button class="blog-editor-launch" type="button" aria-expanded="false" aria-controls="blog-editor-panel">作者登录</button>
+  </div>
+  <script defer src="/js/blog-editor-entry.js"></script>
+
+
+</body>
+</html>
