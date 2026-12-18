@@ -868,7 +868,7 @@ $$
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">Edited on</span>
-      <time title="Modified: 2026-12-16 16:11:20" itemprop="dateModified" datetime="2026-12-16T16:11:20+08:00">2026-12-16</time>
+      <time title="Modified: 2026-12-18 20:09:19" itemprop="dateModified" datetime="2026-12-18T20:09:19+08:00">2026-12-18</time>
     </span>
 
   
@@ -1032,7 +1032,8 @@ $$
 <p>我们一定要解决所有环，要在环上找一个代价最小的边断掉。</p>
 <p>那么我们就得到了新的下界，答案其实就是这个，考虑证明。</p>
 <p>证明其实不难，但是我还是没有想出来。考虑反证，我们固定一个策略。首先，固定了断掉哪条边之后，就确定了每一堆的白嫖次数和购买次数，如果可以的白嫖次数大于 <span class="math-inline">\(k_j\)</span> 了，那么我们就看作白嫖了 <span class="math-inline">\(k_j\)</span> 次。那么对于每一个 <span class="math-inline">\(j\)</span> 都满足 <span class="math-inline">\(\tet{白嫖次数}+\text{购买次数}&#x3D;k_j\)</span>。那么我们就一直能白嫖就白嫖，白嫖不了就用购买次数购买。假设我们卡住了，那么对于剩下的堆，购买次数都为 <span class="math-inline">\(0\)</span>，所以只能靠互相白嫖。由于每一堆最后一张牌还没有拿走，那么这张牌指向的那一堆一定也没有取完，所以剩下的又构成了边点数量相同的内向基环森林了，和我们已经消除过环了矛盾。</p>
-<div class="note chatgpt"><p>给每个环删去一条边后，如果点数 <span class="math-inline">\(j\)</span> 的免费机会仍多于 <span class="math-inline">\(k_j\)</span>，就任选其中 <span class="math-inline">\(k_j\)</span> 个保留。若不足 <span class="math-inline">\(k_j\)</span>，就用预定的付费次数补齐。这样，每叠的「保留的免费次数 + 预定的付费次数」恰好等于牌数。接下来只使用这些保留的机会和预定的付费次数。</p>
+<div class="note chatgpt"><p>chatgpt 的证明可能更清晰些。</p>
+<p>给每个环删去一条边后，如果点数 <span class="math-inline">\(j\)</span> 的免费机会仍多于 <span class="math-inline">\(k_j\)</span>，就任选其中 <span class="math-inline">\(k_j\)</span> 个保留。若不足 <span class="math-inline">\(k_j\)</span>，就用预定的付费次数补齐。这样，每叠的「保留的免费次数 + 预定的付费次数」恰好等于牌数。接下来只使用这些保留的机会和预定的付费次数。</p>
 <p>假设还有牌时卡住了，桌上剩下 <span class="math-inline">\(R\)</span> 张牌。对每个未取空的叠，预定的付费次数已经用完，已取出的牌提供的免费机会也都用完了。因此，剩下的 <span class="math-inline">\(R\)</span> 次取牌，只能靠这 <span class="math-inline">\(R\)</span> 张尚未取出的牌提供机会。每张牌最多提供一次，所以每张剩余牌的机会都必须在保留名单里。</p>
 <p>特别地，每个未取空的叠，它的底牌还在，这张底牌提供的机会也被保留了。若它指向第 <span class="math-inline">\(j\)</span> 叠，那么第 <span class="math-inline">\(j\)</span> 叠的 <span class="math-inline">\(k_j\)</span> 个取牌名额里，有一个要等这张底牌取出后才能用。因此第 <span class="math-inline">\(j\)</span> 叠至多取了 <span class="math-inline">\(k_j-1\)</span> 张，也还没取空。</p>
 <p>于是，从任意一个未取空的叠出发，沿保留的底牌边走，每一步都会走到另一个未取空的叠。点数有限，最后必然走进一个环，和已经破环矛盾。</p>

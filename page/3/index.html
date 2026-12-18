@@ -1461,7 +1461,7 @@ f(m)
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">Edited on</span>
-      <time title="Modified: 2026-12-10 22:48:04" itemprop="dateModified" datetime="2026-12-10T22:48:04+08:00">2026-12-10</time>
+      <time title="Modified: 2026-12-18 20:09:19" itemprop="dateModified" datetime="2026-12-18T20:09:19+08:00">2026-12-18</time>
     </span>
 
   
@@ -2523,6 +2523,178 @@ ans_v&#x3D;\sum_{d\ge 0}F[P_d].\]</div>
 <p>然后如果不考虑在 <span class="math-inline">\(c\)</span> 中没有出现过的数字的限制，那么每一个数字，可以填入在 <span class="math-inline">\(c\)</span> 的一个范围 <span class="math-inline">\([l,r]\)</span>。这个可以通过 bit 求出范围。</p>
 <p>然后现在问题变成了有 <span class="math-inline">\(m\)</span> 个区间 <span class="math-inline">\([l,r]\)</span>，然后数轴上有 <span class="math-inline">\(m\)</span> 个点待匹配，每一个需要匹配一个区间。<br>这是一个经典的贪心策略，我们考虑把所有区间按照 <span class="math-inline">\(l\)</span> 升序排序。然后从小到大扫描 <span class="math-inline">\(m\)</span> 个点，扫描到当前点 <span class="math-inline">\(val_i\)</span> 的时候，把所有 <span class="math-inline">\(l_i\leq val_i\)</span> 的区间右端点加入优先队列。然后每次匹配队顶（<span class="math-inline">\(r\)</span> 最小的）。如果匹配不了就是 <span class="math-inline">\(-1\)</span>。</p>
 <p>然后考虑 <span class="math-inline">\(a\)</span> 内部的影响，发现如果满足 <span class="math-inline">\(j&lt;i,a_j&lt;a_i\)</span> 那么一定有 <span class="math-inline">\(l_j&lt;l_i,r_j&lt;r_i\)</span>，所以这一对数字，在填入的 <span class="math-inline">\(c\)</span> 时候，一定是 <span class="math-inline">\(a_j\)</span> 填入在前面。那么所有内部限制自动满足要求。</p>
+<h1 id="F-No-Permutations"><a href="#F-No-Permutations" class="headerlink" title="F - No Permutations"></a><a target="_blank" rel="noopener" href="https://atcoder.jp/contests/agc064/tasks/agc064_f">F - No Permutations</a></h1><h2 id="O-n-3-暴力（wtz）"><a href="#O-n-3-暴力（wtz）" class="headerlink" title="\(O(n^3)\) 暴力（wtz）"></a><span class="math-inline">\(O(n^3)\)</span> 暴力（wtz）</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="keyword">typedef</span> <span class="type">long</span> <span class="type">long</span> ll;</span><br><span class="line"><span class="type">const</span> <span class="type">int</span> N=<span class="number">4010</span>,mod=<span class="number">998244353</span>,half=(mod<span class="number">+1</span>)/<span class="number">2</span>;</span><br><span class="line"><span class="type">int</span> n; ll fac[N],inv[N],ifac[N],pw[N];</span><br><span class="line"><span class="function">ll <span class="title">c</span><span class="params">(<span class="type">int</span> n,<span class="type">int</span> m)</span></span>&#123;</span><br><span class="line">    <span class="keyword">if</span>(n&lt;<span class="number">0</span>||m&lt;<span class="number">0</span>||n&lt;m) <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">return</span> fac[n]*ifac[m]%mod*ifac[n-m]%mod;</span><br><span class="line">&#125;</span><br><span class="line">ll ff[N][N],f[N];</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">    <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>,&amp;n);</span><br><span class="line">    <span class="keyword">if</span>(n==<span class="number">123456</span>)&#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;31984851&quot;</span>);</span><br><span class="line">        <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    inv[<span class="number">1</span>]=<span class="number">1</span>;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">2</span>;i&lt;=<span class="number">3</span>*n;i++)</span><br><span class="line">        inv[i]=(mod-mod/i)*inv[mod%i]%mod;</span><br><span class="line">    fac[<span class="number">0</span>]=ifac[<span class="number">0</span>]=<span class="number">1</span>;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=<span class="number">3</span>*n;i++)&#123;</span><br><span class="line">        fac[i]=fac[i<span class="number">-1</span>]*i%mod;</span><br><span class="line">        ifac[i]=ifac[i<span class="number">-1</span>]*inv[i]%mod;</span><br><span class="line">    &#125;</span><br><span class="line">    pw[<span class="number">0</span>]=<span class="number">1</span>;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=<span class="number">3</span>*n;i++)</span><br><span class="line">        pw[i]=pw[i<span class="number">-1</span>]*half%mod;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> t=<span class="number">1</span>;t&lt;=n;t++)&#123;</span><br><span class="line">        ff[t][n]=mod<span class="number">-1</span>;</span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> i=n;i&lt;=<span class="number">3</span>*n;i++)</span><br><span class="line">            <span class="keyword">for</span>(<span class="type">int</span> j=<span class="number">1</span>;j&lt;n;j++)&#123;</span><br><span class="line">                <span class="keyword">if</span>(i&lt;=n+t&amp;&amp;i+j&gt;n+n)&#123;</span><br><span class="line">                    <span class="type">int</span> two=i+j-n-n,one=j-two;</span><br><span class="line">                    <span class="comment">// if(t==n) printf(&quot;%d %d %d %d\n&quot;,i,j,two,one);</span></span><br><span class="line">                    (ff[t][i+j]+=ff[t][i]*(mod-<span class="built_in">c</span>(i+j-n-t,two))%mod*fac[two]%mod*fac[one])%=mod;</span><br><span class="line">                &#125;<span class="keyword">else</span> (ff[t][i+j]+=ff[t][i]*(mod-fac[j]))%=mod;</span><br><span class="line">            &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n*<span class="number">2</span>;i++) f[i]=ff[n][i];</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=n*<span class="number">2</span><span class="number">+1</span>;i&lt;=n*<span class="number">3</span>;i++) f[i]=ff[i<span class="number">-2</span>*n][i];</span><br><span class="line">    <span class="comment">// for(int i=n;i&lt;=3*n;i++) printf(&quot;%lld &quot;,f[i]); putchar(&#x27;\n&#x27;);</span></span><br><span class="line">    ll ans=<span class="number">1</span>;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++) (ans*=<span class="built_in">c</span>(<span class="number">3</span>*i,<span class="number">3</span>))%=mod;</span><br><span class="line">    <span class="comment">// printf(&quot;%lld &quot;,ans);</span></span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=n;i&lt;<span class="number">2</span>*n;i++)&#123;</span><br><span class="line">        <span class="type">int</span> two=<span class="number">2</span>*n-i,one=n-two;</span><br><span class="line">        <span class="comment">// printf(&quot;%lld &quot;,f[i]*fac[n]%mod*fac[one+two*2]%mod*pw[two]%mod*(one+two*2+1)%mod);</span></span><br><span class="line">        (ans+=f[i]*fac[n]%mod*fac[one+two*<span class="number">2</span>]%mod*pw[two]%mod*(one+two*<span class="number">2</span><span class="number">+1</span>))%=mod;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">2</span>*n;i&lt;=<span class="number">3</span>*n;i++)&#123;</span><br><span class="line">        <span class="type">int</span> one=<span class="number">3</span>*n-i;</span><br><span class="line">        <span class="comment">// printf(&quot;%lld &quot;,f[i]*fac[n]%mod*fac[one]%mod*(one+1)%mod);</span></span><br><span class="line">        (ans+=f[i]*fac[n]%mod*fac[one]%mod*(one<span class="number">+1</span>))%=mod;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="comment">// putchar(&#x27;\n&#x27;);</span></span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">0</span>;i&lt;=n;i++)</span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> j=<span class="number">0</span>;i+j&lt;=n;j++)</span><br><span class="line">            (ans+=f[i+n]*f[j+n]%mod</span><br><span class="line">                *<span class="built_in">c</span>(n,i)%mod*fac[i]%mod*fac[n-i]%mod</span><br><span class="line">                *<span class="built_in">c</span>(n-i,j)%mod*fac[j]%mod*fac[n-j]%mod</span><br><span class="line">                *fac[n-i-j]%mod*<span class="built_in">c</span>(n-i-j<span class="number">+2</span>,<span class="number">2</span>))%=mod;</span><br><span class="line">    (ans+=(mod-fac[n])*fac[n]%mod*fac[n])%=mod;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;%lld&quot;</span>,ans);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>解读一下主要思路。</p>
+<p>首先进行普通容斥，钦定 <span class="math-inline">\(S\)</span> 集合中的所有起点向后延伸得到的长度为 <span class="math-inline">\(n\)</span> 的区间都是排列。设 <span class="math-inline">\(f(S)\)</span> 表示满足这些限制，并且每个数字恰好出现三次的序列个数。</p>
+<p>那么答案就是</p>
+<div class="math-display">\[\sum_{S}(-1)^{|S|}f(S)\]</div>
+<p>考虑把所有<strong>钦定的</strong>有交集的不合法区间连在一起，那么长度为 <span class="math-inline">\(3n\)</span> 的序列最多只有 <span class="math-inline">\(3\)</span> 个连通块。</p>
+<p>注意这里没有钦定的位置也可以出现排列，我们并不关心。</p>
+<p>所以考虑分类讨论连通块个数。没有连通块的时候贡献就是 <span class="math-inline">\(\dfrac{(3n)!}{6^n}\)</span>，剩下的有三种情况。</p>
+<ol>
+<li>只有一个连通块。</li>
+<li>有两个连通块。</li>
+<li>有三个连通块。这个时候非常好计算，只能刚好放下三个排列，带上容斥系数贡献就是 <span class="math-inline">\(-(n!)^3\)</span>。</li>
+</ol>
+<p>所以我们接下来考虑对每一个连通块计数。</p>
+<h3 id="对一个连通块计数"><a href="#对一个连通块计数" class="headerlink" title="对一个连通块计数"></a>对一个连通块计数</h3><p>先不考虑一个数字出现三次的限制。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">      第一个排列</span><br><span class="line">┌────────────────────┐</span><br><span class="line">│                    │</span><br><span class="line">├──────┬─────────────┼──────┤</span><br><span class="line">│  X   │      Y      │  Z   │</span><br><span class="line">└──────┴─────────────┴──────┘</span><br><span class="line">       │                    │</span><br><span class="line">       └────────────────────┘</span><br><span class="line">             第二个排列</span><br><span class="line"></span><br><span class="line">   d         n-d         d</span><br></pre></td></tr></table></figure>
+
+<p>能够计数的关键就是对于两个有交的排列，转移出来的新段一定满足 <span class="math-inline">\(\operatorname{set}(X)&#x3D;\operatorname{set}(Z)\)</span>，那么基础情况就是乘上 <span class="math-inline">\(d!\)</span>。</p>
+<p>我们这样直接转移，设 <span class="math-inline">\(f_i\)</span> 表示这一个连通块长度为 <span class="math-inline">\(i\)</span> 的带权贡献和。先固定第一个排列，最后再乘上 <span class="math-inline">\(n!\)</span>。</p>
+<p>每向右拓展一次，就多钦定了一个排列，所以有</p>
+<div class="math-display">\[f_n&#x3D;-1,\qquad f_{i+d}\mathrel{+}&#x3D;-f_i\cdot d!\qquad (1\le d&lt;n)\]</div>
+<p>这里 <span class="math-inline">\(d&#x3D;n\)</span> 的时候两个区间已经没有交集了，应该算到下一个连通块里面。</p>
+<p>但是发现这样不对。因为可能没有满足每一个数字最多出现三次，并且我们也不知道每一种数字出现了多少次，最后面临难以合并答案的问题。</p>
+<p>考虑如果这个连通块长度 <span class="math-inline">\(\leq 2n\)</span>，那么由于第一个和最后一个排列已经覆盖了所有的位置，所以每一种数字最多出现 <span class="math-inline">\(2\)</span> 次。</p>
+<p>那么出现次数过多的情况，只会出现在长度 <span class="math-inline">\(&gt;2n\)</span> 的时候。</p>
+<p>考虑我们为什么不知道每一种数字出现了多少次？实际上是因为我们还不知道最后一个排列在哪里。</p>
+<p>不妨直接枚举这个连通块最后的长度为 <span class="math-inline">\(2n+t\)</span>，把第一个和最后一个排列拿出来看一下。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">0                 n       n+t               2n+t</span><br><span class="line">├─────────────────┼────────┼──────────────────┤</span><br><span class="line">│        A        │   M    │        B         │</span><br><span class="line">└─────────────────┴────────┴──────────────────┘</span><br></pre></td></tr></table></figure>
+
+<p><span class="math-inline">\(A,B\)</span> 已经各自是一个排列了，所以每一个数字都已经出现了两次。剩下的限制就只有 <strong><span class="math-inline">\(M\)</span> 中的数字互不相同</strong>。</p>
+<p>那么我们是不是需要记录 <span class="math-inline">\(M\)</span> 中已经出现过哪些数字？考虑到每次转移之后，最后 <span class="math-inline">\(n\)</span> 个位置一定是一个排列，所以只要 <span class="math-inline">\(M\)</span> 已经填的部分都在这个排列中，就不用管它。</p>
+<p>设 <span class="math-inline">\(ff_{t,i}\)</span> 表示枚举了 <span class="math-inline">\(t\)</span>，当前连通块长度为 <span class="math-inline">\(i\)</span> 的带权贡献和，要求 <span class="math-inline">\(M\)</span> 已经填的部分互不相同。下面下标从 <span class="math-inline">\(0\)</span> 开始，区间左闭右开，考虑从 <span class="math-inline">\(i\)</span> 转移到 <span class="math-inline">\(i+j\)</span>。</p>
+<ul>
+<li>如果 <span class="math-inline">\(i+j\le 2n\)</span>，那么新排列的起点不超过 <span class="math-inline">\(n\)</span>，<span class="math-inline">\(M\)</span> 已经填的部分都在新排列中。</li>
+<li>如果 <span class="math-inline">\(i\ge n+t\)</span>，那么 <span class="math-inline">\(M\)</span> 已经填完了，后面的转移和它没有关系。</li>
+</ul>
+<p>所以我们只需要关注一次转移，也就是第一次新排列的起点超过了 <span class="math-inline">\(n\)</span>，并且这一次还要往 <span class="math-inline">\(M\)</span> 中填数的时候。</p>
+<p>记 <span class="math-inline">\(i&#x3D;n+x,\ i+j&#x3D;2n+y\)</span>，由于 <span class="math-inline">\(j&lt;n\)</span>，所以 <span class="math-inline">\(y&lt;x\)</span>。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">0        x         n     n+y    n+x    n+t       2n+y</span><br><span class="line">├────────┼─────────┼──────┼──────┼──────┼──────────┤</span><br><span class="line">│        │    P    │  Q   │  R   │  U   │    V     │</span><br><span class="line">└────────┴─────────┴──────┴──────┴──────┴──────────┘</span><br><span class="line">         └───────────────────────┘</span><br><span class="line">                  原排列 PQR</span><br><span class="line">                          └────────────────────────┘</span><br><span class="line">                                   新排列 RUV</span><br></pre></td></tr></table></figure>
+
+<p>现在 <span class="math-inline">\(M&#x3D;QRU\)</span>，我们要把 <span class="math-inline">\(PQ\)</span> 重排之后填到 <span class="math-inline">\(UV\)</span> 中。</p>
+<p>由于 <span class="math-inline">\(PQR\)</span> 是一个排列，<span class="math-inline">\(P\)</span> 中的数字和 <span class="math-inline">\(QR\)</span> 都没有重复，所以 <span class="math-inline">\(P\)</span> 随便填。<span class="math-inline">\(Q\)</span> 中的数字已经在 <span class="math-inline">\(M\)</span> 中出现过一次了，不能再填入到 <span class="math-inline">\(U\)</span> 中。</p>
+<p>也就是说，<strong>从上一个窗口中移出去的数字，只有同时属于 <span class="math-inline">\(M\)</span> 的那一部分需要特别考虑。</strong></p>
+<p>那么代码中的 <code>two</code> 就是 <span class="math-inline">\(|Q|&#x3D;i+j-2n\)</span>，<code>one</code> 就是 <span class="math-inline">\(|P|&#x3D;j-|Q|\)</span>。先从 <span class="math-inline">\(V\)</span> 中选出 <span class="math-inline">\(|Q|\)</span> 个位置填入 <span class="math-inline">\(Q\)</span>，剩下的位置随便填入 <span class="math-inline">\(P\)</span> 即可。</p>
+<div class="math-display">\[ff_{t,i+j}\mathrel{+}&#x3D;
+-ff_{t,i}\binom{i+j-n-t}{|Q|}|Q|!|P|!\]</div>
+<p>代码把 <span class="math-inline">\(i&#x3D;n+t\)</span> 也算到了这里，这个时候 <span class="math-inline">\(U\)</span> 为空，算出来还是乘 <span class="math-inline">\(-j!\)</span>。</p>
+<p>最后 <span class="math-inline">\(i\le 2n\)</span> 的部分随便取一行都一样，<span class="math-inline">\(i&gt;2n\)</span> 的部分取 <span class="math-inline">\(f_i&#x3D;ff_{i-2n,i}\)</span> 即可。</p>
+<h3 id="合并答案"><a href="#合并答案" class="headerlink" title="合并答案"></a>合并答案</h3><p>回到一开始的问题，我们不知道每一种数字出现了多少次，怎么合并？</p>
+<p>只有一个连通块的时候，外面随便填，只需要知道有多少种数字还要填两次。</p>
+<p>如果连通块长度为 <span class="math-inline">\(i\le 2n\)</span>，那么恰好有 <span class="math-inline">\(2n-i\)</span> 种数字只出现了一次，也就是第一个排列和最后一个排列的交集中的数字。否则每一种数字都至少出现了两次。</p>
+<p>所以一个连通块的贡献就是</p>
+<div class="math-display">\[\sum_{i&#x3D;n}^{3n}f_i\cdot n!\cdot(3n-i+1)
+\frac{(3n-i)!}{2^{\max(0,2n-i)}}\]</div>
+<p>有两个连通块的时候，设长度分别为 <span class="math-inline">\(n+i,n+j\)</span>，那么 <span class="math-inline">\(i+j\le n\)</span>。</p>
+<p>现在确实需要知道哪一些数字出现了两次，因为两个连通块中出现两次的数字不能有交集。</p>
+<p>但是回到上面 <span class="math-inline">\(XYZ\)</span> 的图，取第一个和最后一个排列，那么<strong>出现两次的数字恰好就是第一个排列的前 <span class="math-inline">\(i\)</span> 个数字</strong>。我们在 DP 的时候一直没有给第一个排列计数，现在刚好可以用上。</p>
+<p>第一个连通块从 <span class="math-inline">\(n\)</span> 个数字中选出 <span class="math-inline">\(i\)</span> 个放在前面，第二个连通块从剩下的 <span class="math-inline">\(n-i\)</span> 个数字中选出 <span class="math-inline">\(j\)</span> 个放在前面。分别排列前后两部分即可。</p>
+<p>剩下 <span class="math-inline">\(n-i-j\)</span> 个数字各填一次，再把这些位置分配到两个连通块的左边、中间、右边，允许有空段，隔板法即可。</p>
+<p>所以固定 <span class="math-inline">\(i,j\)</span> 的贡献就是</p>
+<div class="math-display">\[\begin{aligned}
+&amp;f_{n+i}f_{n+j}\\
+&amp;\quad\cdot\binom ni i!(n-i)!
+\cdot\binom{n-i}j j!(n-j)!\\
+&amp;\quad\cdot(n-i-j)!\binom{n-i-j+2}{2}
+\end{aligned}\]</div>
+<p>时间复杂度 <span class="math-inline">\(O(n^3)\)</span>，主要是每枚举一个 <span class="math-inline">\(t\)</span> 就要做一遍 <span class="math-inline">\(O(n^2)\)</span> 的 DP。代码中 <span class="math-inline">\(n&#x3D;123456\)</span> 的部分直接输出了样例答案。</p>
+<h2 id="O-n-2-做法"><a href="#O-n-2-做法" class="headerlink" title="\(O(n^2)\) 做法"></a><span class="math-inline">\(O(n^2)\)</span> 做法</h2><p>我们上一种做法需要考虑的东西还是太多了。</p>
+<p>回过头来看一下我们到底容斥了些什么。</p>
+<p>假设我们已经填好了整个序列，钦定了最左边和最右边的两个不合法区间，中间还有 <span class="math-inline">\(k\)</span> 个不合法区间可以钦定，先不管它们是不是在一个连通块里。</p>
+<p>那么这一对区间在所有容斥项中的贡献和就是</p>
+<div class="math-display">\[\sum_{i&#x3D;0}^k(-1)^{i+2}\binom ki&#x3D;[k&#x3D;0]\]</div>
+<p>也就是说只要中间还有一个不合法区间，这一对就被容斥掉了。</p>
+<p>那我们直接去数相邻的两个不合法区间就好了，为什么还要管中间钦定了多少个区间？</p>
+<p>不妨换一个思路，考虑使用点减边容斥。</p>
+<p>用 ChatGPT 的话说就是</p>
+<div class="math-display">\[[k&#x3D;0]&#x3D;1-k+\max(k-1,0)\]</div>
+<p>这里 <span class="math-inline">\(k\)</span> 表示整个序列中的不合法区间个数。把它们按照左端点排序，相邻的两个连一条边，那么有 <span class="math-inline">\(k\)</span> 个点，<span class="math-inline">\(\max(k-1,0)\)</span> 条边。</p>
+<p>我们只需要关注钦定相邻两个不合法区间，其他位置随便的贡献就好，其他部分的计算都是简单的。</p>
+<p>一个都不钦定的贡献为 <span class="math-inline">\(\dfrac{(3n)!}{6^n}\)</span>，钦定一个的贡献为 <span class="math-inline">\(-(2n+1)n!\dfrac{(2n)!}{2^n}\)</span>。</p>
+<p>所以我们来考虑一下，两个相邻区间造成的贡献有多少。这里相邻指的是它们中间没有其他不合法区间，两个区间本身可以有交，也可以无交。</p>
+<h3 id="如果相邻两个区间有交集"><a href="#如果相邻两个区间有交集" class="headerlink" title="如果相邻两个区间有交集"></a>如果相邻两个区间有交集</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">      第一个排列</span><br><span class="line">┌────────────────────┐</span><br><span class="line">│                    │</span><br><span class="line">├──────┬─────────────┼──────┤</span><br><span class="line">│  X   │      Y      │  Z   │</span><br><span class="line">└──────┴─────────────┴──────┘</span><br><span class="line">       │                    │</span><br><span class="line">       └────────────────────┘</span><br><span class="line">             第二个排列</span><br><span class="line"></span><br><span class="line">   d         n-d         d</span><br></pre></td></tr></table></figure>
+
+<p>我们发现实际上 <span class="math-inline">\(\operatorname{set}(X)&#x3D;\operatorname{set}(Z)\)</span>，除此之外还不够，我们需要保证中间没有能够形成排列的窗口。</p>
+<p>在第一个排列的窗口向右滑动 <span class="math-inline">\(i\)</span> 步之后，新窗口仍然是排列，当且仅当</p>
+<div class="math-display">\[\{X_1,\ldots,X_i\}&#x3D;\{Z_1,\ldots,Z_i\}\]</div>
+<p>将 <span class="math-inline">\(X\)</span> 中的元素按照出现顺序重新编号为 <span class="math-inline">\(1,2,\ldots,d\)</span>，问题就变成了求长度为 <span class="math-inline">\(d\)</span> 的排列 <span class="math-inline">\(p\)</span>，满足对于任意 <span class="math-inline">\(1\le i&lt;d\)</span>，均有</p>
+<div class="math-display">\[\{p_1,\ldots,p_i\}\ne\{1,\ldots,i\}\]</div>
+<div class="note success"><p>这就是经典的不可分解排列计数。</p>
+<p>如何计算？</p>
+<p>设 <span class="math-inline">\(f_i\)</span> 表示长度为 <span class="math-inline">\(i\)</span> 的不可分解排列数量。这里重新定义一下 <span class="math-inline">\(f\)</span>，和上一种做法中的下标不同。</p>
+<p>考虑从所有排列中减去不合法的排列，枚举第一次出现前缀集合相同的位置 <span class="math-inline">\(j\)</span>。</p>
+<ul>
+<li>前 <span class="math-inline">\(j\)</span> 个元素必须构成一个不可分解排列。</li>
+<li>后面 <span class="math-inline">\(i-j\)</span> 个元素随便排列。</li>
+</ul>
+<p>得到</p>
+<div class="math-display">\[\boxed{
+    f_i&#x3D;i!-\sum_{j&#x3D;1}^{i-1}f_j(i-j)!
+}\]</div>
+<p>初始值 <span class="math-inline">\(f_1&#x3D;1\)</span>。</p>
+<p>直接 <span class="math-inline">\(O(n^2)\)</span> 预处理即可。</p>
+<p>前几项为</p>
+<div class="math-display">\[1,1,3,13,71,461,\ldots\]</div>
+</div>
+
+<p>那么原来问题第一个排列的方案数为 <span class="math-inline">\(n!\)</span>，右边的拓展部分有 <span class="math-inline">\(f_d\)</span> 种方案。</p>
+<p>剩下的和上面一个连通块的时候一样。注意 <span class="math-inline">\(d&#x3D;n\)</span> 的时候虽然两个区间没有交集，但是把 <span class="math-inline">\(Y\)</span> 看成空的，刚才的推导仍然成立，所以在这里一起算了。</p>
+<div class="math-display">\[C_1&#x3D;\sum_{d&#x3D;1}^n(2n-d+1)n!f_d
+\frac{(2n-d)!}{2^{n-d}}\]</div>
+<h3 id="如果相邻两个区间无交"><a href="#如果相邻两个区间无交" class="headerlink" title="如果相邻两个区间无交"></a>如果相邻两个区间无交</h3><p>设两个区间中间空了 <span class="math-inline">\(t\)</span> 个位置，<span class="math-inline">\(1\le t\le n\)</span>。把左边的区间起点记为 <span class="math-inline">\(0\)</span>。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">0                 n       n+t               2n+t</span><br><span class="line">├─────────────────┼────────┼──────────────────┤</span><br><span class="line">│        A        │   M    │        B         │</span><br><span class="line">└─────────────────┴────────┴──────────────────┘</span><br></pre></td></tr></table></figure>
+
+<p>我们先来想一下这个时候为什么不能直接套上面的做法。</p>
+<p>从 <span class="math-inline">\(A\)</span> 开始向右滑动，刚开始加入的都是 <span class="math-inline">\(M\)</span> 中的数字，和 <span class="math-inline">\(B\)</span> 没有关系。但是继续向右滑动，就需要往里面加入 <span class="math-inline">\(B\)</span> 中的数字了。这个时候 <span class="math-inline">\(A,B\)</span> 就不好分开算了。</p>
+<p>那就先算和另一边没有关系的部分。</p>
+<p>由于 <span class="math-inline">\(A,B\)</span> 都是排列，所以把 <span class="math-inline">\(A,B\)</span> 拿掉，剩下的 <span class="math-inline">\(n\)</span> 个位置合起来也一定是一个排列。我们先填这 <span class="math-inline">\(n\)</span> 个位置，有 <span class="math-inline">\(n!\)</span> 种方案。这样 <span class="math-inline">\(M\)</span> 就确定了。</p>
+<p>考虑一个起点为 <span class="math-inline">\(i\)</span> 的窗口。</p>
+<ul>
+<li><span class="math-inline">\(0&lt;i&lt;t\)</span>，从 <span class="math-inline">\(A\)</span> 向右滑动了不到 <span class="math-inline">\(t\)</span> 步，只和 <span class="math-inline">\(A,M\)</span> 有关。</li>
+<li><span class="math-inline">\(n&lt;i&lt;n+t\)</span>，从 <span class="math-inline">\(B\)</span> 向左滑动了不到 <span class="math-inline">\(t\)</span> 步，只和 <span class="math-inline">\(B,M\)</span> 有关。</li>
+<li><span class="math-inline">\(t\le i\le n\)</span>，这个窗口把整个 <span class="math-inline">\(M\)</span> 都包含了。</li>
+</ul>
+<p>前两种情况可以独立计算。先保证这两部分没有排列，再减去第三部分有排列的方案即可。</p>
+<h3 id="只限制前面一部分怎么做？"><a href="#只限制前面一部分怎么做？" class="headerlink" title="只限制前面一部分怎么做？"></a>只限制前面一部分怎么做？</h3><p>从 <span class="math-inline">\(A\)</span> 向右滑动 <span class="math-inline">\(i\)</span> 步，<span class="math-inline">\(1\le i&lt;t\)</span>，移出去的是 <span class="math-inline">\(A\)</span> 的前 <span class="math-inline">\(i\)</span> 个数字，移进来的是 <span class="math-inline">\(M\)</span> 的前 <span class="math-inline">\(i\)</span> 个数字。</p>
+<p>我们把 <span class="math-inline">\(M\)</span> 中的数字依次编号为 <span class="math-inline">\(1,2,\ldots,t\)</span>，剩下的数字随便编号，就又变成了上面那个问题。只不过现在我们只关心前 <span class="math-inline">\(t-1\)</span> 个前缀。</p>
+<p>那么把刚才的 <span class="math-inline">\(f\)</span> 多加一维就可以了。</p>
+<p>设 <span class="math-inline">\(g_{i,j}\)</span> 表示长度为 <span class="math-inline">\(i\)</span> 的排列，要求对于所有 <span class="math-inline">\(1\le k&lt;j\)</span>，前 <span class="math-inline">\(k\)</span> 个数字的集合都不是 <span class="math-inline">\(\{1,\ldots,k\}\)</span> 的方案数。</p>
+<p>仍然枚举第一次相同的位置，有</p>
+<div class="math-display">\[g_{i,j}&#x3D;i!-\sum_{k&#x3D;1}^{j-1}f_k(i-k)!\]</div>
+<p>这个式子实际上只改了一个求和上界，所以</p>
+<div class="math-display">\[g_{i,1}&#x3D;i!,\qquad
+g_{i,j+1}&#x3D;g_{i,j}-f_j(i-j)!,\qquad
+g_{i,i}&#x3D;f_i\]</div>
+<p>这里比较有用的一点是，枚举第一次相同的位置时，前面那一段仍然是一个完整的不可分解排列，所以转移里面用的还是 <span class="math-inline">\(f_k\)</span>。</p>
+<p>那么 <span class="math-inline">\(A\)</span> 的方案数就是 <span class="math-inline">\(g_{n,t}\)</span>，<span class="math-inline">\(B\)</span> 从右往左看也是一样的。所以暂时有 <span class="math-inline">\(n!g_{n,t}^2\)</span> 种方案。</p>
+<h3 id="如何减去中间还有排列的方案？"><a href="#如何减去中间还有排列的方案？" class="headerlink" title="如何减去中间还有排列的方案？"></a>如何减去中间还有排列的方案？</h3><p>中间可能有很多个排列，考虑枚举最左边的一个，设为 <span class="math-inline">\(D\)</span>，起点为 <span class="math-inline">\(c\)</span>，<span class="math-inline">\(t\le c\le n\)</span>。</p>
+<p>为什么要枚举最左边的一个？除了可以去重以外，我们前面已经保证了 <span class="math-inline">\((0,t)\)</span> 中没有排列，现在又保证了 <span class="math-inline">\([t,c)\)</span> 中没有排列，那么 <strong><span class="math-inline">\(A,D\)</span> 就恰好是相邻的两个不合法区间</strong>，可以直接套上面的做法了。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">0          c         n       n+t       n+c       2n+t</span><br><span class="line">├──────────┼─────────┼────────┼─────────┼──────────┤</span><br><span class="line">│    P     │    X    │   M    │    Y    │    Q     │</span><br><span class="line">└──────────┴─────────┴────────┴─────────┴──────────┘</span><br><span class="line">└───────── A ────────┘        └───────── B ────────┘</span><br><span class="line">           └──────────── D ─────────────┘</span><br></pre></td></tr></table></figure>
+
+<p>现在 <span class="math-inline">\(A&#x3D;PX,\ D&#x3D;XMY,\ B&#x3D;YQ\)</span>。</p>
+<p>之前我们先填了 <span class="math-inline">\(M\)</span> 和外面的位置，这样再去考虑 <span class="math-inline">\(D\)</span> 是一个排列就比较麻烦了。反正现在已经钦定了 <span class="math-inline">\(D\)</span> 是排列，<strong>不妨先填 <span class="math-inline">\(D\)</span>，再往两边拓展</strong>。</p>
+<ul>
+<li><span class="math-inline">\(D\)</span> 随便填，有 <span class="math-inline">\(n!\)</span> 种方案。</li>
+<li>向左拓展，<span class="math-inline">\(P\)</span> 是 <span class="math-inline">\(MY\)</span> 的一个重排。由于 <span class="math-inline">\(A,D\)</span> 相邻，方案数就是 <span class="math-inline">\(f_c\)</span>。</li>
+<li>向右拓展，<span class="math-inline">\(Q\)</span> 是 <span class="math-inline">\(XM\)</span> 的一个重排。这个时候能不能直接乘上 <span class="math-inline">\(f_{n+t-c}\)</span>？</li>
+</ul>
+<p>不能，因为我们只枚举了最左边的一个排列，<span class="math-inline">\(D\)</span> 的右边还可以有其他排列。</p>
+<p>起点在 <span class="math-inline">\((c,n]\)</span> 中的窗口我们都不用管，只有 <span class="math-inline">\((n,n+t)\)</span> 中的窗口不能是排列。也就是从 <span class="math-inline">\(B\)</span> 向左滑动前 <span class="math-inline">\(t-1\)</span> 步的时候不能出现排列。</p>
+<p>具体考虑向左滑动 <span class="math-inline">\(k&lt;t\)</span> 步，移出去的是 <span class="math-inline">\(Q\)</span> 的后 <span class="math-inline">\(k\)</span> 个数字，移进来的是 <span class="math-inline">\(M\)</span> 的后 <span class="math-inline">\(k\)</span> 个数字，也就是 <span class="math-inline">\(XM\)</span> 的后 <span class="math-inline">\(k\)</span> 个数字。</p>
+<p>将 <span class="math-inline">\(Q\)</span> 和 <span class="math-inline">\(XM\)</span> 都从右往左看，就又是前缀集合不能相同的问题了。由于 <span class="math-inline">\(|Q|&#x3D;n+t-c\)</span>，所以这一部分的方案数为 <span class="math-inline">\(g_{n+t-c,t}\)</span>。</p>
+<p>还有一个问题，左右两边真的可以独立填吗？会不会又出现暴力里面一个数字出现四次的情况？</p>
+<p>看一下上面的图，<span class="math-inline">\(P\)</span> 中放的是 <span class="math-inline">\(MY\)</span>，<span class="math-inline">\(Q\)</span> 中放的是 <span class="math-inline">\(XM\)</span>。所以不管两边怎么重排，<span class="math-inline">\(M\)</span> 中的数字都恰好出现了三次，<span class="math-inline">\(X,Y\)</span> 中的数字都恰好出现了两次。</p>
+<p>那么外面把 <span class="math-inline">\(X,Y\)</span> 中的数字各填一次即可，有 <span class="math-inline">\((n-t)!\)</span> 种方案。</p>
+<p>所以固定 <span class="math-inline">\(t\)</span> 和两个端点之后，需要减去的方案数为</p>
+<div class="math-display">\[n!(n-t)!\sum_{c&#x3D;t}^n f_cg_{n+t-c,t}\]</div>
+<p>注意这里的 <span class="math-inline">\(n!\)</span> 是先填 <span class="math-inline">\(D\)</span> 的方案数。我们换了一种填数顺序，前面先填 <span class="math-inline">\(M\)</span> 和外面的那个 <span class="math-inline">\(n!\)</span> 不用再乘一次。</p>
+<h3 id="合并答案-1"><a href="#合并答案-1" class="headerlink" title="合并答案"></a>合并答案</h3><p>两个排列中间空了 <span class="math-inline">\(t\)</span> 个位置，整个区间长为 <span class="math-inline">\(2n+t\)</span>，所以有 <span class="math-inline">\(n-t+1\)</span> 种放法。</p>
+<div class="math-display">\[C_2&#x3D;n!\sum_{t&#x3D;1}^n(n-t+1)
+\left(g_{n,t}^2-(n-t)!\sum_{c&#x3D;t}^n f_cg_{n+t-c,t}\right)\]</div>
+<p>最后答案就是</p>
+<div class="math-display">\[\boxed{
+\frac{(3n)!}{6^n}-(2n+1)n!\frac{(2n)!}{2^n}+C_1+C_2
+}\]</div>
+<p>时间复杂度 <span class="math-inline">\(O(n^2)\)</span>。空间上先把所有 <span class="math-inline">\(f\)</span> 求出来，再从小到大枚举 <span class="math-inline">\(t\)</span>，算完当前的贡献之后再把 <span class="math-inline">\(g_{i,t}\)</span> 更新成 <span class="math-inline">\(g_{i,t+1}\)</span>，只需要 <span class="math-inline">\(O(n)\)</span> 的空间。</p>
+<h3 id="这两种做法有什么联系？"><a href="#这两种做法有什么联系？" class="headerlink" title="这两种做法有什么联系？"></a>这两种做法有什么联系？</h3><p>有一个比较有意思的事情。把暴力里面的 <span class="math-inline">\(f\)</span> 记为 <span class="math-inline">\(F\)</span>，那么对于 <span class="math-inline">\(1\le d&lt;n\)</span>，实际上有</p>
+<div class="math-display">\[F_{n+d}&#x3D;f_d\]</div>
+<p>因为这个时候最左边和最右边的两个排列已经有交集了，中间的排列不管钦定哪几个，都不会改变它们在同一个连通块里的事实。所以中间只要还有排列，贡献就会被容斥掉，剩下的恰好就是不可分解排列。</p>
+<p>那为什么 <span class="math-inline">\(d&#x3D;n\)</span> 的时候就不对了？因为这时如果中间一个都不钦定，首尾就分成了两个连通块。固定第一个排列，第二个排列随便填，这一项刚好是 <span class="math-inline">\(n!\)</span>，所以 <span class="math-inline">\(F_{2n}+n!&#x3D;f_n\)</span>。</p>
+<p>我们按照连通块个数分类，把本来可以互相抵消的两部分拆开算了。</p>
+<p>所以以后碰到类似的容斥，感觉钦定的集合比较难统计的时候，可以先固定一个方案和最左、最右两个钦定的位置，看一下中间的点任意选或者不选，最后到底有哪些方案的贡献没有被抵消。</p>
 
       
     </div>
