@@ -389,7 +389,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">Edited on</span>
-      <time title="Modified: 2026-12-16 15:51:19" itemprop="dateModified" datetime="2026-12-16T15:51:19+08:00">2026-12-16</time>
+      <time title="Modified: 2026-12-19 15:48:41" itemprop="dateModified" datetime="2026-12-19T15:48:41+08:00">2026-12-19</time>
     </span>
 
   
@@ -581,7 +581,7 @@
 <div class="math-display">\[\boxed{
 \operatorname{Ans}(x,y)&#x3D;
 \begin{cases}
-D_y-D_x, &amp; x&#x3D;\ell,\\[4pt]
+D_y-D_x, &amp; x&#x3D;\ell,\$$4pt]
 \displaystyle
 T_x-\frac{S^T_\ell}{\operatorname{dep}(\ell)}
 +H_\ell+D_y-D_\ell, &amp; x\ne\ell.
@@ -806,7 +806,167 @@ $$
 <h2 id="完整代码"><a href="#完整代码" class="headerlink" title="完整代码"></a>完整代码</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&quot;obstacles.h&quot;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="type">const</span> <span class="type">int</span> N = <span class="number">200005</span>;</span><br><span class="line"><span class="type">const</span> <span class="type">int</span> INF = <span class="number">0x3f3f3f3f</span>;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> n, m, col[N], idx;</span><br><span class="line"></span><br><span class="line"><span class="keyword">struct</span> <span class="title class_">SegTree</span> &#123;</span><br><span class="line">    <span class="meta">#<span class="keyword">define</span> ls u &lt;&lt; 1</span></span><br><span class="line">    <span class="meta">#<span class="keyword">define</span> rs u &lt;&lt; 1 | 1</span></span><br><span class="line">    <span class="keyword">struct</span> <span class="title class_">Node</span> &#123;</span><br><span class="line">        <span class="type">int</span> mx, mn;</span><br><span class="line">    &#125;t[N &lt;&lt; <span class="number">2</span>];</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">inline</span> <span class="type">void</span> <span class="title">pushup</span><span class="params">(<span class="type">int</span> u)</span> </span>&#123;</span><br><span class="line">        t[u].mn = <span class="built_in">min</span>(t[ls].mn, t[rs].mn);</span><br><span class="line">        t[u].mx = <span class="built_in">max</span>(t[ls].mx, t[rs].mx);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">build</span><span class="params">(<span class="type">int</span> l, <span class="type">int</span> r, <span class="type">int</span> u, vector&lt;<span class="type">int</span>&gt; &amp;a)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">if</span> (l == r) &#123;</span><br><span class="line">            <span class="keyword">if</span> (a[l] == <span class="number">-7</span>) t[u] = &#123;-INF, INF&#125;;</span><br><span class="line">            <span class="keyword">else</span> t[u] = &#123;a[l], a[l]&#125;;</span><br><span class="line">            <span class="keyword">return</span>;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="type">int</span> mid = (l + r) &gt;&gt; <span class="number">1</span>;</span><br><span class="line">        <span class="built_in">build</span>(l, mid, ls, a);</span><br><span class="line">        <span class="built_in">build</span>(mid + <span class="number">1</span>, r, rs, a);</span><br><span class="line">        <span class="built_in">pushup</span>(u);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="type">int</span> <span class="title">queryMax</span><span class="params">(<span class="type">int</span> L, <span class="type">int</span> R, <span class="type">int</span> l, <span class="type">int</span> r, <span class="type">int</span> u)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">if</span> (L &lt;= l &amp;&amp; r &lt;= R) &#123;</span><br><span class="line">            <span class="keyword">return</span> t[u].mx;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="type">int</span> mid = (l + r) &gt;&gt; <span class="number">1</span>;</span><br><span class="line">        <span class="type">int</span> res = -INF;</span><br><span class="line">        <span class="keyword">if</span> (L &lt;= mid) res = <span class="built_in">max</span>(<span class="built_in">queryMax</span>(L, R, l, mid, ls), res);</span><br><span class="line">        <span class="keyword">if</span> (R &gt; mid) res = <span class="built_in">max</span>(<span class="built_in">queryMax</span>(L, R, mid + <span class="number">1</span>, r, rs), res);</span><br><span class="line">        <span class="keyword">return</span> res;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">int</span> <span class="title">queryMin</span><span class="params">(<span class="type">int</span> L, <span class="type">int</span> R, <span class="type">int</span> l, <span class="type">int</span> r, <span class="type">int</span> u)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">if</span> (L &lt;= l &amp;&amp; r &lt;= R) &#123;</span><br><span class="line">            <span class="keyword">return</span> t[u].mn;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="type">int</span> mid = (l + r) &gt;&gt; <span class="number">1</span>;</span><br><span class="line">        <span class="type">int</span> res = INF;</span><br><span class="line">        <span class="keyword">if</span> (L &lt;= mid) res = <span class="built_in">min</span>(<span class="built_in">queryMin</span>(L, R, l, mid, ls), res);</span><br><span class="line">        <span class="keyword">if</span> (R &gt; mid) res = <span class="built_in">min</span>(<span class="built_in">queryMin</span>(L, R, mid + <span class="number">1</span>, r, rs), res);</span><br><span class="line">        <span class="keyword">return</span> res;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="type">int</span> <span class="title">prevLE</span><span class="params">(<span class="type">int</span> p, <span class="type">int</span> v, <span class="type">int</span> l, <span class="type">int</span> r, <span class="type">int</span> u)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">if</span> (t[u].mn &gt; v) <span class="keyword">return</span> <span class="number">-1</span>;</span><br><span class="line">        <span class="keyword">if</span> (p &lt; l) <span class="keyword">return</span> <span class="number">-1</span>;</span><br><span class="line">        <span class="keyword">if</span> (l == r) <span class="keyword">return</span> l;</span><br><span class="line">        <span class="type">int</span> mid = (l + r) &gt;&gt; <span class="number">1</span>;</span><br><span class="line">        <span class="type">int</span> res = <span class="built_in">prevLE</span>(p, v, mid + <span class="number">1</span>, r, rs);</span><br><span class="line">        <span class="keyword">if</span> (res == <span class="number">-1</span>) res = <span class="built_in">prevLE</span>(p, v, l, mid, ls);</span><br><span class="line">        <span class="keyword">return</span> res;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">int</span> <span class="title">prevGE</span><span class="params">(<span class="type">int</span> p, <span class="type">int</span> v, <span class="type">int</span> l, <span class="type">int</span> r, <span class="type">int</span> u)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">if</span> (t[u].mx &lt; v) <span class="keyword">return</span> <span class="number">-1</span>;</span><br><span class="line">        <span class="keyword">if</span> (p &lt; l) <span class="keyword">return</span> <span class="number">-1</span>;</span><br><span class="line">        <span class="keyword">if</span> (l == r) <span class="keyword">return</span> l;</span><br><span class="line">        <span class="type">int</span> mid = (l + r) &gt;&gt; <span class="number">1</span>;</span><br><span class="line">        <span class="type">int</span> res = <span class="built_in">prevGE</span>(p, v, mid + <span class="number">1</span>, r, rs);</span><br><span class="line">        <span class="keyword">if</span> (res == <span class="number">-1</span>) res = <span class="built_in">prevGE</span>(p, v, l, mid, ls);</span><br><span class="line">        <span class="keyword">return</span> res;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">int</span> <span class="title">nextLE</span><span class="params">(<span class="type">int</span> p, <span class="type">int</span> v, <span class="type">int</span> l, <span class="type">int</span> r, <span class="type">int</span> u)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">if</span> (t[u].mn &gt; v) <span class="keyword">return</span> <span class="number">-1</span>;</span><br><span class="line">        <span class="keyword">if</span> (p &gt; r) <span class="keyword">return</span> <span class="number">-1</span>;</span><br><span class="line">        <span class="keyword">if</span> (l == r) <span class="keyword">return</span> l;</span><br><span class="line">        <span class="type">int</span> mid = (l + r) &gt;&gt; <span class="number">1</span>;</span><br><span class="line">        <span class="type">int</span> res = <span class="built_in">nextLE</span>(p, v, l, mid, ls);</span><br><span class="line">        <span class="keyword">if</span> (res == <span class="number">-1</span>) res = <span class="built_in">nextLE</span>(p, v, mid + <span class="number">1</span>, r, rs);</span><br><span class="line">        <span class="keyword">return</span> res;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">int</span> <span class="title">nextGE</span><span class="params">(<span class="type">int</span> p, <span class="type">int</span> v, <span class="type">int</span> l, <span class="type">int</span> r, <span class="type">int</span> u)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">if</span> (t[u].mx &lt; v) <span class="keyword">return</span> <span class="number">-1</span>;</span><br><span class="line">        <span class="keyword">if</span> (p &gt; r) <span class="keyword">return</span> <span class="number">-1</span>;</span><br><span class="line">        <span class="keyword">if</span> (l == r) <span class="keyword">return</span> l;</span><br><span class="line">        <span class="type">int</span> mid = (l + r) &gt;&gt; <span class="number">1</span>;</span><br><span class="line">        <span class="type">int</span> res = <span class="built_in">nextGE</span>(p, v, l, mid, ls);</span><br><span class="line">        <span class="keyword">if</span> (res == <span class="number">-1</span>) res = <span class="built_in">nextGE</span>(p, v, mid + <span class="number">1</span>, r, rs);</span><br><span class="line">        <span class="keyword">return</span> res;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="meta">#<span class="keyword">undef</span> ls</span></span><br><span class="line">    <span class="meta">#<span class="keyword">undef</span> rs</span></span><br><span class="line">&#125;st, sh, sa, sl, sr;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">initialize</span><span class="params">(vector&lt;<span class="type">int</span>&gt; T, vector&lt;<span class="type">int</span>&gt; H)</span> </span>&#123;</span><br><span class="line">    n = T.<span class="built_in">size</span>(), m = H.<span class="built_in">size</span>();</span><br><span class="line">    T.<span class="built_in">insert</span>(T.<span class="built_in">begin</span>(), <span class="number">0</span>), H.<span class="built_in">insert</span>(H.<span class="built_in">begin</span>(), <span class="number">0</span>);</span><br><span class="line"></span><br><span class="line">    st.<span class="built_in">build</span>(<span class="number">1</span>, n, <span class="number">1</span>, T);</span><br><span class="line">    sh.<span class="built_in">build</span>(<span class="number">1</span>, m, <span class="number">1</span>, H);</span><br><span class="line"></span><br><span class="line">    <span class="function">vector&lt;<span class="type">int</span>&gt; <span class="title">M</span><span class="params">(T)</span></span>;</span><br><span class="line">    T[<span class="number">0</span>] = INF;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i &lt;= n; i++) &#123;</span><br><span class="line">        M[i] = T[i] &lt;= T[M[i - <span class="number">1</span>]] ? i : M[i - <span class="number">1</span>];</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="function">vector&lt;<span class="type">int</span>&gt; <span class="title">A</span><span class="params">(m + <span class="number">1</span>)</span>, <span class="title">l</span><span class="params">(m + <span class="number">1</span>, <span class="number">-7</span>)</span>, <span class="title">r</span><span class="params">(m + <span class="number">1</span>, <span class="number">-7</span>)</span></span>; <span class="comment">// -7 表示空</span></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> j = <span class="number">1</span>; j &lt;= m; j++) &#123;</span><br><span class="line">        A[j] = st.<span class="built_in">nextGE</span>(<span class="number">1</span>, H[j] + <span class="number">1</span>, <span class="number">1</span>, n, <span class="number">1</span>);</span><br><span class="line">        <span class="keyword">if</span> (A[j] == <span class="number">-1</span>) A[j] = n;</span><br><span class="line">        <span class="keyword">else</span> --A[j];</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> (A[j] == <span class="number">0</span>) <span class="keyword">continue</span>;</span><br><span class="line"></span><br><span class="line">        <span class="type">int</span> p = M[A[j]];</span><br><span class="line">        l[j] = sh.<span class="built_in">prevLE</span>(j, T[p] - <span class="number">1</span>, <span class="number">1</span>, m, <span class="number">1</span>);</span><br><span class="line">        <span class="keyword">if</span> (l[j] == <span class="number">-1</span>) l[j] = <span class="number">1</span>;</span><br><span class="line">        <span class="keyword">else</span> ++l[j];</span><br><span class="line">        r[j] = sh.<span class="built_in">nextLE</span>(j, T[p] - <span class="number">1</span>, <span class="number">1</span>, m, <span class="number">1</span>);</span><br><span class="line">        <span class="keyword">if</span> (r[j] == <span class="number">-1</span>) r[j] = m;</span><br><span class="line">        <span class="keyword">else</span> --r[j];</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    sa.<span class="built_in">build</span>(<span class="number">1</span>, m, <span class="number">1</span>, A);</span><br><span class="line">    sl.<span class="built_in">build</span>(<span class="number">1</span>, m, <span class="number">1</span>, l);</span><br><span class="line">    sr.<span class="built_in">build</span>(<span class="number">1</span>, m, <span class="number">1</span>, r);</span><br><span class="line"></span><br><span class="line">    vector&lt;vector&lt;<span class="type">int</span>&gt; &gt; <span class="built_in">P</span>(m + <span class="number">1</span>);</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> j = <span class="number">1</span>; j &lt;= m; j++) &#123;</span><br><span class="line">        <span class="keyword">if</span> (A[j] == <span class="number">0</span>) <span class="keyword">continue</span>;</span><br><span class="line">        <span class="type">int</span> lef = sa.<span class="built_in">prevGE</span>(j - <span class="number">1</span>, A[j], <span class="number">1</span>, m, <span class="number">1</span>);</span><br><span class="line">        <span class="type">int</span> rig = sa.<span class="built_in">nextGE</span>(j + <span class="number">1</span>, A[j], <span class="number">1</span>, m, <span class="number">1</span>);</span><br><span class="line">        <span class="keyword">if</span> (lef != <span class="number">-1</span> &amp;&amp; lef &gt;= l[j]) P[j].<span class="built_in">push_back</span>(lef);</span><br><span class="line">        <span class="keyword">else</span> <span class="keyword">if</span> (l[j] == <span class="number">1</span>) P[j].<span class="built_in">push_back</span>(<span class="number">1</span>);</span><br><span class="line">        <span class="keyword">if</span> (rig != <span class="number">-1</span> &amp;&amp; rig &lt;= r[j]) P[rig].<span class="built_in">push_back</span>(j);</span><br><span class="line">        <span class="keyword">else</span> <span class="keyword">if</span> (r[j] == m) P[m].<span class="built_in">push_back</span>(j);</span><br><span class="line">        <span class="keyword">if</span> (A[j] == n) P[j].<span class="built_in">push_back</span>(<span class="number">1</span>);</span><br><span class="line">    &#125;</span><br><span class="line">    P[m].<span class="built_in">push_back</span>(<span class="number">1</span>);</span><br><span class="line"></span><br><span class="line">    vector&lt;<span class="type">int</span>&gt; vec;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> j = <span class="number">1</span>; j &lt;= m; j++) &#123;</span><br><span class="line">        <span class="keyword">if</span> (A[j] == <span class="number">0</span>) &#123;</span><br><span class="line">            vec.<span class="built_in">push_back</span>(j);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="built_in">sort</span>(P[j].<span class="built_in">begin</span>(), P[j].<span class="built_in">end</span>(), <span class="built_in">greater</span>&lt;<span class="type">int</span>&gt;());</span><br><span class="line">        <span class="keyword">for</span> (<span class="keyword">auto</span> k : P[j]) &#123;</span><br><span class="line">            ++idx;</span><br><span class="line">            <span class="keyword">while</span> (!vec.<span class="built_in">empty</span>() &amp;&amp; vec.<span class="built_in">back</span>() &gt;= k) col[vec.<span class="built_in">back</span>()] = idx, vec.<span class="built_in">pop_back</span>();</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">bool</span> <span class="title">can_reach</span><span class="params">(<span class="type">int</span> L, <span class="type">int</span> R, <span class="type">int</span> S, <span class="type">int</span> D)</span> </span>&#123;</span><br><span class="line">    ++L, ++R, ++S, ++D;</span><br><span class="line">    <span class="keyword">if</span> (S &gt; D) <span class="built_in">swap</span>(S, D);</span><br><span class="line">    <span class="keyword">return</span> col[S] == col[D] &amp;&amp; sl.<span class="built_in">queryMin</span>(S, D, <span class="number">1</span>, m, <span class="number">1</span>) &gt; L &amp;&amp; sr.<span class="built_in">queryMax</span>(S, D, <span class="number">1</span>, m, <span class="number">1</span>) &lt; R;</span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
 <p><a target="_blank" rel="noopener" href="https://www.luogu.com/article/hngfgg8b">洛谷原文 · wangsiyuan2022</a></p>
+<h1 id="CF2287E2-Marisa-Kirisame-and-the-Game"><a href="#CF2287E2-Marisa-Kirisame-and-the-Game" class="headerlink" title="CF2287E2 Marisa Kirisame and the Game"></a><a target="_blank" rel="noopener" href="https://codeforces.com/contest/2287/problem/E2">CF2287E2 Marisa Kirisame and the Game</a></h1><div class="note chatgpt"><p><strong>算法：博弈 DP、状态压缩、单调栈、二分。</strong></p>
+<h2 id="1-性质观察"><a href="#1-性质观察" class="headerlink" title="1. 性质观察"></a>1. 性质观察</h2><p>将双方的数字从小到大排序。</p>
+<ul>
+<li>如果双方最大值不同，则最大值较大的一方必胜，因为对方无法消灭这个最大值。</li>
+<li>如果双方最大值相同，但出现次数不同，则出现次数较多的一方必胜，因为每次消灭对方的最大值都需要牺牲自己的一个最大值。</li>
+</ul>
+<p>因此只需要考虑双方最大值相同且出现次数相同的情况。</p>
+<p>由于增加自己的牌或者增大自己的牌面不会使局面变差，所以每次操作只需要考虑两种选择：</p>
+<ul>
+<li><strong>抵消</strong>：双方同时删除一个最大值。</li>
+<li><strong>消耗</strong>：用自己的最大值删除对方最大的非最大值。如果没有则跳过。</li>
+</ul>
+<p>这样，除去当前最大值，双方剩余的数字始终是原序列的一段前缀。</p>
+<h2 id="2-朴素-DP"><a href="#2-朴素-DP" class="headerlink" title="2. 朴素 DP"></a>2. 朴素 DP</h2><p>定义 <span class="math-inline">\(f_{k,i,j,t}\)</span> 表示双方各有 <span class="math-inline">\(k\)</span> 个最大值，除此之外 Alice、Bob 分别剩下前 <span class="math-inline">\(i,j\)</span> 个数字，当前操作方的胜负情况。</p>
+<p><span class="math-inline">\(t&#x3D;0,1\)</span> 分别表示 Alice、Bob 操作，DP 值为 <span class="math-inline">\(1,0,-1\)</span>，分别表示胜、平、负。</p>
+<p>记 <span class="math-inline">\([x]_+&#x3D;\max(x,0)\)</span>，则有</p>
+<div class="math-display">\[f_{k,i,j,0}&#x3D;\max\begin{cases}
+-f_{k-1,i,j,1}\\
+-f_{k,i,[j-1]_+,1}
+\end{cases}\]</div>
+<div class="math-display">\[f_{k,i,j,1}&#x3D;\max\begin{cases}
+-f_{k-1,i,j,0}\\
+-f_{k,[i-1]_+,j,0}
+\end{cases}\]</div>
+<p>双方都没有小牌时为平局。</p>
+<p>令</p>
+<div class="math-display">\[g_{i,j,t}&#x3D;f_{0,i,j,t}.\]</div>
+<p>当双方前缀的最大值相同且均出现 <span class="math-inline">\(k\)</span> 次时，</p>
+<div class="math-display">\[g_{i,j,t}&#x3D;f_{k,i-k,j-k,t}.\]</div>
+<p>注意到固定 <span class="math-inline">\(i\)</span>，至多只有一个 <span class="math-inline">\(j\)</span> 满足最大值及出现次数均相同，因此<strong>真正需要计算的 <span class="math-inline">\(g\)</span> 状态只有 <span class="math-inline">\(O(n+m)\)</span> 个</strong>。</p>
+<p>接下来考虑如何跳过中间的 <span class="math-inline">\(f\)</span> 状态，让 <span class="math-inline">\(g\)</span> 直接向 <span class="math-inline">\(g\)</span> 转移。</p>
+<h2 id="3-优化博弈过程"><a href="#3-优化博弈过程" class="headerlink" title="3. 优化博弈过程"></a>3. 优化博弈过程</h2><p>考虑一个人先抵消、再消耗，将这两次操作交换，使得对方的小牌更早被删除，自己也保留了继续消耗的选择，因此可以考虑先连续消耗，再连续抵消的策略。</p>
+<p>假设 Alice 先手，双方已经互相消耗了 <span class="math-inline">\(p\)</span> 轮。</p>
+<p><strong>情况一：Alice 开始抵消。</strong></p>
+<p>Alice 连续抵消 <span class="math-inline">\(k\)</span> 次，Bob 在此期间最多消耗 <span class="math-inline">\(k-1\)</span> 次，最终轮到 Bob 操作。</p>
+<div class="math-display">\[A_p&#x3D;-g_{[i-p-k+1]_+,[j-p]_+,1}.\]</div>
+<p><strong>情况二：Alice 继续消耗，Bob 开始抵消。</strong></p>
+<p>Bob 连续抵消 <span class="math-inline">\(k\)</span> 次，Alice 共消耗 <span class="math-inline">\(k\)</span> 次，最终轮到 Alice 操作。</p>
+<div class="math-display">\[B_p&#x3D;g_{[i-p]_+,[j-p-k]_+,0}.\]</div>
+<p>以上结果统一从 Alice 的视角考虑。</p>
+<p>双方开始抵消的机会依次为</p>
+<div class="math-display">\[A_0,B_0,A_1,B_1,\ldots\]</div>
+<p><strong>Alice 无法单方面决定双方消耗多少轮，因为 Bob 可以提前开始抵消。</strong></p>
+<p>如果 Alice 希望在第 <span class="math-inline">\(p\)</span> 轮开始抵消并获胜，就必须满足</p>
+<div class="math-display">\[A_p&#x3D;1,\qquad \forall q&lt;p,\ B_q&#x3D;1.\]</div>
+<p>否则 Bob 就可以提前抵消来保证自己不败。</p>
+<p>因此只需要求出四个位置：</p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>定义</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="math-inline">\(aw\)</span></td>
+<td><span class="math-inline">\(\min\{p\mid A_p&#x3D;1\}\)</span></td>
+<td>Alice 最早获胜</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(ad\)</span></td>
+<td><span class="math-inline">\(\min\{p\mid A_p\geq0\}\)</span></td>
+<td>Alice 最早不败</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(bw\)</span></td>
+<td><span class="math-inline">\(\min\{p\mid B_p&#x3D;-1\}\)</span></td>
+<td>Bob 最早获胜</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(bd\)</span></td>
+<td><span class="math-inline">\(\min\{p\mid B_p\leq0\}\)</span></td>
+<td>Bob 最早不败</td>
+</tr>
+</tbody></table>
+<p>最终得到</p>
+<div class="math-display">\[\boxed{
+f_{k,i,j,0}&#x3D;
+\begin{cases}
+1&amp;aw\leq bd\\
+-1&amp;bw&lt;ad\\
+0&amp;\text{otherwise}
+\end{cases}
+}\]</div>
+<p>注意同一轮中 Alice 优先操作，因此两个不等号不同。</p>
+<h2 id="4-利用单调性优化查询"><a href="#4-利用单调性优化查询" class="headerlink" title="4. 利用单调性优化查询"></a>4. 利用单调性优化查询</h2><p>固定对方的牌数，自己的牌数越多，局面越优，胜负情况具有单调性。</p>
+<div class="math-display">\[\text{败}\longrightarrow\text{平}\longrightarrow\text{胜}\]</div>
+<p>因此对于双方分别维护两个数组：</p>
+<ul>
+<li><span class="math-inline">\(W_y\)</span> 表示对方持有 <span class="math-inline">\(y\)</span> 张牌且对方先手时，自己获胜所需的最少牌数。</li>
+<li><span class="math-inline">\(D_y\)</span> 表示相同条件下，自己不败所需的最少牌数。</li>
+</ul>
+<p>于是四种查询都可以统一为</p>
+<div class="math-display">\[\operatorname{ask}(F,X,Y)
+&#x3D;\min\{p\geq0\mid F_{[Y-p]_+}\leq[X-p]_+\}.\]</div>
+<p>对应代码为</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">int</span> <span class="title">calc</span><span class="params">(Side &amp;a, Side &amp;b, <span class="type">int</span> i, <span class="type">int</span> j, <span class="type">int</span> k)</span> </span>&#123;</span><br><span class="line">    <span class="type">int</span> aw = a.W.<span class="built_in">ask</span>(i - k + <span class="number">1</span>, j);</span><br><span class="line">    <span class="type">int</span> ad = a.D.<span class="built_in">ask</span>(i - k + <span class="number">1</span>, j);</span><br><span class="line">    <span class="type">int</span> bw = b.W.<span class="built_in">ask</span>(j - k, i);</span><br><span class="line">    <span class="type">int</span> bd = b.D.<span class="built_in">ask</span>(j - k, i);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (aw &lt;= bd) <span class="keyword">return</span> <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">if</span> (bw &lt; ad) <span class="keyword">return</span> <span class="number">-1</span>;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
+<p>当 <span class="math-inline">\(p&gt;Y\)</span> 时，左边已经固定，右边单调不增，因此只需要考虑 <span class="math-inline">\(0\leq p\leq Y\)</span>。</p>
+<p>又因为 <span class="math-inline">\(y&gt;0\)</span> 时 <span class="math-inline">\(W_y,D_y\geq1\)</span>，设置特殊初值</p>
+<div class="math-display">\[W_0&#x3D;1,\qquad D_0&#x3D;-\infty\]</div>
+<p>即可消去所有截断，得到</p>
+<div class="math-display">\[F_{Y-p}\leq X-p.\]</div>
+<p>令 <span class="math-inline">\(y&#x3D;Y-p\)</span>，移项得到</p>
+<div class="math-display">\[\boxed{F_y-y\leq X-Y}.\]</div>
+<p>由于要求最小的 <span class="math-inline">\(p\)</span>，因此需要找到满足条件的最大 <span class="math-inline">\(y\)</span>。</p>
+<h2 id="5-单调栈维护"><a href="#5-单调栈维护" class="headerlink" title="5. 单调栈维护"></a>5. 单调栈维护</h2><p>按照 <span class="math-inline">\(y\)</span> 从小到大的顺序插入。</p>
+<p>若 <span class="math-inline">\(y_1&lt;y_2\)</span>，且</p>
+<div class="math-display">\[F_{y_1}-y_1\geq F_{y_2}-y_2,\]</div>
+<p>那么 <span class="math-inline">\(y_1\)</span> 就被 <span class="math-inline">\(y_2\)</span> 支配，可以直接删除。</p>
+<p>因此维护一个 <span class="math-inline">\(F_y-y\)</span> 严格递增的单调栈，每次在栈上二分即可。</p>
+<h2 id="6-分界点的插入"><a href="#6-分界点的插入" class="headerlink" title="6. 分界点的插入"></a>6. 分界点的插入</h2><p>假设双方最大值及出现次数相同，自己持有 <span class="math-inline">\(x\)</span> 张牌，对方持有 <span class="math-inline">\(y\)</span> 张牌。</p>
+<p>固定 <span class="math-inline">\(y\)</span>，自己少一张牌则必败，多一张牌则必胜。因此只需要根据当前 DP 值确定分界点。</p>
+<p>设 <code>res</code> 为对方先手时对方的结果。</p>
+<table>
+<thead>
+<tr>
+<th><code>res</code></th>
+<th>自己的结果</th>
+<th><span class="math-inline">\(W_y\)</span></th>
+<th><span class="math-inline">\(D_y\)</span></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="math-inline">\(-1\)</span></td>
+<td>胜</td>
+<td><span class="math-inline">\(x\)</span></td>
+<td><span class="math-inline">\(x\)</span></td>
+</tr>
+<tr>
+<td><span class="math-inline">\(0\)</span></td>
+<td>平</td>
+<td><span class="math-inline">\(x+1\)</span></td>
+<td><span class="math-inline">\(x\)</span></td>
+</tr>
+<tr>
+<td><span class="math-inline">\(1\)</span></td>
+<td>负</td>
+<td><span class="math-inline">\(x+1\)</span></td>
+<td><span class="math-inline">\(x+1\)</span></td>
+</tr>
+</tbody></table>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">add</span><span class="params">(<span class="type">int</span> y, <span class="type">int</span> x, <span class="type">int</span> res)</span> </span>&#123;</span><br><span class="line">    W.<span class="built_in">add</span>(y, x - y + (res != <span class="number">-1</span>));</span><br><span class="line">    D.<span class="built_in">add</span>(y, x - y + (res == <span class="number">1</span>));</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>按照数值从小到大分组，设当前数字在双方分别出现了 <span class="math-inline">\(ca,cb\)</span> 次。</p>
+<ul>
+<li>对于 <span class="math-inline">\(k\leq\min(ca,cb)\)</span>，计算双方先手的 DP 值，交叉插入分界点。</li>
+<li>对于 <span class="math-inline">\(ca&lt;k\leq cb\)</span>，Alice 必须拥有第一个比当前数字大的数字才能获胜，因此 <span class="math-inline">\(W^A_{j+k}&#x3D;D^A_{j+k}&#x3D;i+ca+1\)</span>。另一侧同理。</li>
+</ul>
+<p><strong>同一组先完成全部查询，再统一插入</strong>，从而保证查询时栈内的下标均不超过 <span class="math-inline">\(Y\)</span>。</p>
+<p>最终在处理最后一组最大值时直接得到答案。</p>
+<p>时间复杂度 <span class="math-inline">\(O((n+m)\log(n+m))\)</span>，空间复杂度 <span class="math-inline">\(O(n+m)\)</span>。</p>
+<hr>
+<p><strong>值得复习的三个转化</strong></p>
+<ol>
+<li><strong>操作顺序优化</strong>。把逐步博弈转化为双方选择开始抵消的时间，消去 <span class="math-inline">\(k\)</span> 这一维状态。</li>
+<li><strong>胜负状态压缩</strong>。利用单调性，将整行 DP 压缩为获胜和不败两个分界点。</li>
+<li><strong>对角线查询转化</strong>。利用两个下标同时减少 <span class="math-inline">\(p\)</span> 的性质，通过移项得到 <span class="math-inline">\(F_y-y\leq X-Y\)</span>，再利用支配关系进行单调栈优化。</li>
+</ol>
+</div>
       
     </div>
 
