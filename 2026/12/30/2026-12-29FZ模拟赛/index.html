@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"wdwsy.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12,"width":240},"hljswrap":true,"codeblock":{"theme":{"light":"github-dark","dark":"github-dark-dimmed"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":true,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="5966 – 划分树这个题目很好，做法有很多。 首先考虑一个比较直接的 DP。设 \(f_{i,j}\) 表示将 \([1,i]\) 划分成 \(j\) 个合法区间的方案数，枚举最后一个区间的左端点转移。 由于树的任意诱导子图都是森林，所以点数减去边数等于连通块数。 考虑扫描右端点，使用线段树维护每个左端点对应的连通块数。由于连通块数至少为 \(1\)，且单点区间的连通块数恰好为 \(1\)，所以">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2026-12-29FZ模拟赛">
+<meta property="og:url" content="https://wdwsy.github.io/2026/12/30/2026-12-29FZ%E6%A8%A1%E6%8B%9F%E8%B5%9B/index.html">
+<meta property="og:site_name" content="wdwsy&#39;s Blog">
+<meta property="og:description" content="5966 – 划分树这个题目很好，做法有很多。 首先考虑一个比较直接的 DP。设 \(f_{i,j}\) 表示将 \([1,i]\) 划分成 \(j\) 个合法区间的方案数，枚举最后一个区间的左端点转移。 由于树的任意诱导子图都是森林，所以点数减去边数等于连通块数。 考虑扫描右端点，使用线段树维护每个左端点对应的连通块数。由于连通块数至少为 \(1\)，且单点区间的连通块数恰好为 \(1\)，所以">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-30T13:50:37.000Z">
+<meta property="article:modified_time" content="2026-12-30T13:58:35.000Z">
+<meta property="article:author" content="wdwsy">
+<meta property="article:tag" content="算法,OIC++,NOI,信息学竞赛">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://wdwsy.github.io/2026/12/30/2026-12-29FZ%E6%A8%A1%E6%8B%9F%E8%B5%9B/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://wdwsy.github.io/2026/12/30/2026-12-29FZ%E6%A8%A1%E6%8B%9F%E8%B5%9B/","path":"2026/12/30/2026-12-29FZ模拟赛/","title":"2026-12-29FZ模拟赛"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>2026-12-29FZ模拟赛 | wdwsy's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">wdwsy's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">算法的世界</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Searching..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#5966-%E2%80%93-%E5%88%92%E5%88%86%E6%A0%91"><span class="nav-number">1.</span> <span class="nav-text">5966 – 划分树</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#5967-%C2%B7-permutation-%E5%81%9A%E9%A2%98%E8%AE%B0%E5%BD%95"><span class="nav-number">2.</span> <span class="nav-text">5967 · permutation 做题记录</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%8B%86%E4%BD%8D%E5%88%86%E7%BB%84"><span class="nav-number">2.1.</span> <span class="nav-text">一、二进制拆位分组</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E9%87%8D%E6%96%B0%E7%BC%96%E7%A0%81"><span class="nav-number">2.2.</span> <span class="nav-text">二、重新编码</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%B5%8C%E5%A5%97%E5%A4%8D%E7%94%A8"><span class="nav-number">2.3.</span> <span class="nav-text">三、嵌套复用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%AD%A3%E7%A1%AE%E6%80%A7"><span class="nav-number">2.4.</span> <span class="nav-text">四、正确性</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="wdwsy"
+      src="/images/avatar.png">
+  <p class="site-author-name" itemprop="name">wdwsy</p>
+  <div class="site-description" itemprop="description">算法竞赛、C++、OI 技术分享</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">62</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">1</span>
+        <span class="site-state-item-name">categories</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">26</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/wdwsy" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;wdwsy" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://wdwsy.github.io/2026/12/30/2026-12-29FZ%E6%A8%A1%E6%8B%9F%E8%B5%9B/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.png">
+      <meta itemprop="name" content="wdwsy">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="wdwsy's Blog">
+      <meta itemprop="description" content="算法竞赛、C++、OI 技术分享">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="2026-12-29FZ模拟赛 | wdwsy's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          2026-12-29FZ模拟赛
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+      
+
+      <time title="Created: 2026-12-30 21:50:37 / Modified: 21:58:35" itemprop="dateCreated datePublished" datetime="2026-12-30T21:50:37+08:00">2026-12-30</time>
+    </span>
+
+  
+    <span class="post-meta-item" title="Views" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">Views: </span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h1 id="5966-–-划分树"><a href="#5966-–-划分树" class="headerlink" title="5966 – 划分树"></a><a target="_blank" rel="noopener" href="http://172.17.226.198/OnlineJudge/problempage.php?problem_id=5966">5966 – 划分树</a></h1><p>这个题目很好，做法有很多。</p>
+<p>首先考虑一个比较直接的 DP。设 <span class="math-inline">\(f_{i,j}\)</span> 表示将 <span class="math-inline">\([1,i]\)</span> 划分成 <span class="math-inline">\(j\)</span> 个合法区间的方案数，枚举最后一个区间的左端点转移。</p>
+<p>由于树的任意诱导子图都是森林，所以点数减去边数等于连通块数。</p>
+<p>考虑扫描右端点，使用线段树维护每个左端点对应的连通块数。由于连通块数至少为 <span class="math-inline">\(1\)</span>，且单点区间的连通块数恰好为 <span class="math-inline">\(1\)</span>，所以只需要对所有取到最小值的位置的 DP 数组求和即可。</p>
+<p>但是 DP 数组长度为 <span class="math-inline">\(O(k)\)</span>，导致 <code>pushup</code> 的复杂度为 <span class="math-inline">\(O(k)\)</span>，总复杂度为 <span class="math-inline">\(O(nk\log n)\)</span>，卡常可以通过。</p>
+<p>考虑优化掉这个 <span class="math-inline">\(\log\)</span>。</p>
+<p>我们仍然可以使用上述线段树，预处理出固定右端点 <span class="math-inline">\(i\)</span> 时最小的合法左端点 <span class="math-inline">\(L_i\)</span>。同理，反向扫描可以求出固定左端点 <span class="math-inline">\(i\)</span> 时最大的合法右端点 <span class="math-inline">\(R_i\)</span>。</p>
+<p>由于这部分与 DP 转移无关，所以复杂度只有 <span class="math-inline">\(O(n\log n)\)</span>。</p>
+<p>接下来考虑一个性质。</p>
+<p><strong>任意两个有交的合法区间，其交和并都是合法区间。</strong></p>
+<p>并集很好理解，因为两个有交的连通块合并后仍然连通。</p>
+<p>对于交集，任取其中两个点，由于树上两点间的简单路径唯一，所以这条路径上的所有点一定同时属于两个区间，也就一定属于交集。</p>
+<p>于是，区间 <span class="math-inline">\([l,r]\)</span> 合法的充要条件为</p>
+<div class="math-display">\[R_l\geq r\quad\land\quad L_r\leq l.\]</div>
+<p>必要性由定义得到。充分性考虑 <span class="math-inline">\([l,r]\)</span> 恰好是两个合法区间 <span class="math-inline">\([l,R_l]\)</span> 和 <span class="math-inline">\([L_r,r]\)</span> 的交集。</p>
+<p>想要进一步优化，还需要观察到一个性质。</p>
+<p><strong>所有形如 <span class="math-inline">\([l,R_l]\)</span> 的区间之间要么相离，要么包含。</strong></p>
+<p>考虑反证，假设存在 <span class="math-inline">\(a&lt;b\leq R_a&lt;R_b\)</span>，那么根据上述性质，两个区间的并集 <span class="math-inline">\([a,R_b]\)</span> 也是合法的，与 <span class="math-inline">\(R_a\)</span> 的最大性矛盾。</p>
+<p>于是可以考虑使用单调栈优化。</p>
+<p>从小到大扫描右端点 <span class="math-inline">\(i\)</span>，栈中只保留所有满足 <span class="math-inline">\(R_j\geq i\)</span> 的左端点 <span class="math-inline">\(j\)</span>。由于这些区间两两有交，所以从栈底到栈顶，<span class="math-inline">\(j\)</span> 单调递增，<span class="math-inline">\(R_j\)</span> 单调不增，每次失效的位置一定构成栈的一段后缀。</p>
+<p>考虑当前能够转移的位置，还需要满足 <span class="math-inline">\(j\geq L_i\)</span>，这同样是栈的一段后缀。又因为 <span class="math-inline">\(R_{L_i}\geq i\)</span>，所以 <span class="math-inline">\(L_i\)</span> 一定还在栈中。</p>
+<p>那么直接维护栈上前缀和即可。</p>
+<p>设 <span class="math-inline">\(pre_i\)</span> 表示 <span class="math-inline">\(i\)</span> 入栈时的前一个元素，<span class="math-inline">\(s_i\)</span> 表示 <span class="math-inline">\(i\)</span> 刚刚入栈时，栈中所有元素对应的 DP 数组之和。</p>
+<p>于是有</p>
+<div class="math-display">\[s_{i,j}&#x3D;s_{pre_i,j}+f_{i-1,j},\]</div>
+<div class="math-display">\[f_{i,j+1}&#x3D;s_{i,j}-s_{pre_{L_i},j}.\]</div>
+<p>每个位置只会入栈、出栈各至多一次。</p>
+<p>总时间复杂度为 <span class="math-inline">\(O(n\log n+nk)\)</span>，使用滚动数组可以做到 <span class="math-inline">\(O(n)\)</span> 空间。</p>
+<h1 id="5967-·-permutation-做题记录"><a href="#5967-·-permutation-做题记录" class="headerlink" title="5967 · permutation 做题记录"></a>5967 · permutation 做题记录</h1><p><strong>算法标签：构造、二进制拆位、反链、嵌套复用</strong></p>
+<h2 id="一、二进制拆位分组"><a href="#一、二进制拆位分组" class="headerlink" title="一、二进制拆位分组"></a>一、二进制拆位分组</h2><p>注意到 <span class="math-inline">\(n&#x3D;2048&#x3D;2^{11}\)</span>，考虑枚举每一个二进制位，将元素分成 <span class="math-inline">\(0\)</span> 组和 <span class="math-inline">\(1\)</span> 组。</p>
+<p>对于任意有序三元组 <span class="math-inline">\((a,b,c)\)</span>，考虑<strong>优先分离首尾元素 <span class="math-inline">\(a,c\)</span></strong>。若 <span class="math-inline">\(a\)</span> 在左组，<span class="math-inline">\(c\)</span> 在右组，那么无论 <span class="math-inline">\(b\)</span> 属于哪一组，都只需要确定两个元素的相对顺序。因此，将两组内部任意排列一次，再分别翻转一次即可。</p>
+<p>考虑两组还需要交换位置，得到 <span class="math-inline">\(4\times11&#x3D;44\)</span> 个排列。</p>
+<h2 id="二、重新编码"><a href="#二、重新编码" class="headerlink" title="二、重新编码"></a>二、重新编码</h2><p>为了省去交换两组的操作，需要保证对于任意有序对 <span class="math-inline">\((a,c)\)</span>，存在某一位满足</p>
+<div class="math-display">\[S_{a,i}&#x3D;0,\quad S_{c,i}&#x3D;1.\]</div>
+<p>将二进制串看作集合，相当于要求所有集合两两互不包含，即构成反链。</p>
+<p>考虑重新给每个元素编码，令所有编码中 <span class="math-inline">\(1\)</span> 的数量相同即可。</p>
+<p>由于</p>
+<div class="math-display">\[\binom{14}{7}&#x3D;3432,\qquad \binom{13}{6}&#x3D;1716,\]</div>
+<p>使用 <span class="math-inline">\(14\)</span> 位可以得到 <span class="math-inline">\(28\)</span> 个排列，但满分要求使用 <span class="math-inline">\(13\)</span> 位，还差 <span class="math-inline">\(332\)</span> 个编码。</p>
+<h2 id="三、嵌套复用"><a href="#三、嵌套复用" class="headerlink" title="三、嵌套复用"></a>三、嵌套复用</h2><p>重新审视之前的证明，发现两个关键性质。</p>
+<ul>
+<li><strong>只有首尾元素编码相同时，原构造才会失效。</strong></li>
+<li><strong>每个组的内部排列顺序完全自由，只需另一个排列将其翻转。</strong></li>
+</ul>
+<p>因此考虑允许部分元素共用编码，利用组内排列的自由度解决新增的特殊情况。</p>
+<p>将所有恰有 <span class="math-inline">\(6\)</span> 个 <span class="math-inline">\(1\)</span> 的 <span class="math-inline">\(13\)</span> 位编码按照数值降序排列，从 <span class="math-inline">\(0\)</span> 开始编号。</p>
+<p>令 <span class="math-inline">\(X_i&#x3D;i\)</span>，对于前 <span class="math-inline">\(332\)</span> 个编码，额外分配一个副本 <span class="math-inline">\(Y_i&#x3D;1716+i\)</span>，与 <span class="math-inline">\(X_i\)</span> 共用编码。</p>
+<p>枚举每一位，组内按照如下方式排列。</p>
+<table>
+<thead>
+<tr>
+<th>分组</th>
+<th>先排原件</th>
+<th>再排副本</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="math-inline">\(0\)</span> 组</td>
+<td><span class="math-inline">\(X_i\)</span> 递增</td>
+<td><span class="math-inline">\(Y_i\)</span> 递减</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(1\)</span> 组</td>
+<td><span class="math-inline">\(X_i\)</span> 递减</td>
+<td><span class="math-inline">\(Y_i\)</span> 递增</td>
+</tr>
+</tbody></table>
+<p>例如 <span class="math-inline">\(0\)</span> 组中的排列具有如下嵌套结构：</p>
+<div class="math-display">\[X_0,\ X_1,\ X_2,\ Y_2,\ Y_1,\ Y_0.\]</div>
+<p>小编号的配对包住所有大编号元素，<span class="math-inline">\(1\)</span> 组则恰好相反。</p>
+<h2 id="四、正确性"><a href="#四、正确性" class="headerlink" title="四、正确性"></a>四、正确性</h2><p>首尾编码不同的情况已经解决。若首尾恰好为 <span class="math-inline">\(X_i,Y_i\)</span>，设中间元素的编码编号为 <span class="math-inline">\(j\)</span>。</p>
+<ul>
+<li>若 <span class="math-inline">\(j&gt;i\)</span>，由于 <span class="math-inline">\(6+6&lt;13\)</span>，两个编码必然存在公共的 <span class="math-inline">\(0\)</span> 位，利用 <span class="math-inline">\(0\)</span> 组的嵌套结构即可。</li>
+<li>若 <span class="math-inline">\(j&lt;i\)</span>，则 <span class="math-inline">\(j&lt;i&lt;332\)</span>。由于最高位为 <span class="math-inline">\(1\)</span> 的编码共有 <span class="math-inline">\(\binom{12}{5}&#x3D;792\)</span> 个，两者最高位一定均为 <span class="math-inline">\(1\)</span>，利用 <span class="math-inline">\(1\)</span> 组的嵌套结构即可。</li>
+</ul>
+<p>最后分别翻转组内顺序，保证首尾的两种方向均能实现。</p>
+<div class="math-display">\[\boxed{k&#x3D;2\times13&#x3D;26}\]</div>
+<p><strong>思维总结：当原构造遇到瓶颈时，重新审视正确性证明，寻找可以放宽的限制，再利用原构造中尚未使用的自由度处理新增的特殊情况。</strong></p>
+<hr>
+<p>已保存 Markdown 版本：5967-permutation-做题记录.md<a href="sandbox:/workspace/scratch/e51fc0bb0230/5967-permutation-做题记录.md">5967-permutation-做题记录.md</a></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/09/OI-%E6%9E%81%E8%A7%92%E7%AC%94%E8%AE%B0/" rel="prev" title="OI 极角笔记">
+                  <i class="fa fa-angle-left"></i> OI 极角笔记
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/30/%E6%80%9D%E7%BB%B4%E6%8A%80%E5%B7%A7%E4%B8%8E%E7%BB%93%E8%AE%BA%E6%80%BB%E7%BB%93/" rel="next" title="思维技巧与结论总结">
+                  思维技巧与结论总结 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class=""></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">wdwsy</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="Total Visitors">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="Total Views">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script defer src="/js/blog-code.js"></script>
+
+
+  <link rel="stylesheet" href="/css/blog-editor-entry.css">
+  <div id="blog-editor-entry" class="blog-editor-entry" data-origin="https://wdwsy-blog-editor.wdwsy-blog-editor.workers.dev" data-post="_posts/2026-12-29FZ模拟赛.md" hidden>
+    <button class="blog-editor-launch" type="button" aria-expanded="false" aria-controls="blog-editor-panel">作者登录</button>
+  </div>
+  <script defer src="/js/blog-editor-entry.js"></script>
+
+
+</body>
+</html>
