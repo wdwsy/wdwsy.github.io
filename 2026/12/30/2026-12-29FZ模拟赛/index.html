@@ -28,7 +28,7 @@
 <meta property="og:description" content="5966 – 划分树这个题目很好，做法有很多。 首先考虑一个比较直接的 DP。设 \(f_{i,j}\) 表示将 \([1,i]\) 划分成 \(j\) 个合法区间的方案数，枚举最后一个区间的左端点转移。 由于树的任意诱导子图都是森林，所以点数减去边数等于连通块数。 考虑扫描右端点，使用线段树维护每个左端点对应的连通块数。由于连通块数至少为 \(1\)，且单点区间的连通块数恰好为 \(1\)，所以">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-30T13:50:37.000Z">
-<meta property="article:modified_time" content="2026-12-30T13:58:35.000Z">
+<meta property="article:modified_time" content="2026-12-30T14:02:46.000Z">
 <meta property="article:author" content="wdwsy">
 <meta property="article:tag" content="算法,OIC++,NOI,信息学竞赛">
 <meta name="twitter:card" content="summary">
@@ -253,7 +253,7 @@
       <span class="post-meta-item-text">Posted on</span>
       
 
-      <time title="Created: 2026-12-30 21:50:37 / Modified: 21:58:35" itemprop="dateCreated datePublished" datetime="2026-12-30T21:50:37+08:00">2026-12-30</time>
+      <time title="Created: 2026-12-30 21:50:37 / Modified: 22:02:46" itemprop="dateCreated datePublished" datetime="2026-12-30T21:50:37+08:00">2026-12-30</time>
     </span>
 
   
@@ -350,8 +350,6 @@
 <p>最后分别翻转组内顺序，保证首尾的两种方向均能实现。</p>
 <div class="math-display">\[\boxed{k&#x3D;2\times13&#x3D;26}\]</div>
 <p><strong>思维总结：当原构造遇到瓶颈时，重新审视正确性证明，寻找可以放宽的限制，再利用原构造中尚未使用的自由度处理新增的特殊情况。</strong></p>
-<hr>
-<p>已保存 Markdown 版本：5967-permutation-做题记录.md<a href="sandbox:/workspace/scratch/e51fc0bb0230/5967-permutation-做题记录.md">5967-permutation-做题记录.md</a></p>
 
     </div>
 
